@@ -13,8 +13,12 @@ Regole per le sessioni Claude Code che lavorano su questo repository. Valgono se
 
 ## Dove sta cosa
 
-- App: un unico `index.html` statico, "Il percorso di Delia". Sito GitHub Pages da `main`:
-  https://antoniovairo-rgb.github.io/percorso-delia/
+- App: un unico `index.html` statico, "Il percorso di Delia". Pubblicata su Cloudflare Pages (progetto
+  `percorso-delia`, nessuna build, cartella di output la radice) da `main` del repository
+  korwarddevteam-stack/percorso-delia: ogni push su `main` ripubblica da sola.
+  https://percorso-delia.pages.dev/
+- Dal 20 dicembre 2026 il vecchio repository antoniovairo-rgb/percorso-delia e il suo sito GitHub Pages non si
+  usano piu' (Antonio, 18 dicembre 2026: "il vecchio link github va dismesso").
 - **Questo repository e' la sorgente di riferimento** (dal 17 ottobre 2026). La vecchia sorgente era
   l'artifact claude.ai "Il mio percorso, servizi educativi 0-6"
   (https://claude.ai/artifact/SRShviAHWz9YLtcW4REvn7). Quella versione NON ha la testata da app installabile
@@ -167,4 +171,4 @@ Regole per le sessioni Claude Code che lavorano su questo repository. Valgono se
 - Ogni giro di ricerca finisce con un messaggio breve: annunci nuovi (educazione e segreteria separati),
   quali meritano candidatura, scadenze, stato di GitHub e Supabase, id da allineare, problemi.
 - **Ogni resoconto (giri e compiti) contiene sempre il link dell'app:**
-  https://antoniovairo-rgb.github.io/percorso-delia/
+  https://percorso-delia.pages.dev/

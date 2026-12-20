@@ -24,7 +24,7 @@ const ROOT = process.env.REPO_ROOT || path.resolve(QUI, "..", "..");
 const INDEX = path.join(ROOT, "index.html");
 const CLAUDE_MD = path.join(ROOT, "CLAUDE.md");
 const RESOCONTO = path.join(ROOT, "resoconto.md");
-const APP = "https://antoniovairo-rgb.github.io/percorso-delia/";
+const APP = "https://percorso-delia.pages.dev/";
 const SB = "https://qvgvxxmvifhgmvfggvkr.supabase.co";
 const SB_PUB = "sb_publishable_ijmCWSwRcMoMFyxZfBiuxw_0sXfMm9r"; // chiave pubblica di sola lettura, la stessa dell'app
 const DRY = process.env.DRY_RUN === "1" || process.env.DRY_RUN === "true";

@@ -7,7 +7,7 @@ Tutto quello che scrive Delia (spunte del percorso,
 candidature, dati personali) resta nel localStorage del suo browser: non viene
 spedito da nessuna parte e non lo vede nessun altro.
 
-**Online su:** https://antoniovairo-rgb.github.io/percorso-delia/
+**Online su:** https://percorso-delia.pages.dev/ (Cloudflare Pages, si ripubblica da sola a ogni push su `main`)
 
 ## Cosa c'e dentro
 
