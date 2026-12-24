@@ -31,6 +31,9 @@ Regole per le sessioni Claude Code che lavorano su questo repository. Valgono se
   filtri scritti a parole in `FRASI`). Orario, "di mattina" ed eta' si leggono da `tipo`, titolo e `pubb`: scrivi "Part time",
   "Tempo pieno", "di mattina" o l'orario (per esempio 9-13) nel `tipo` quando l'annuncio lo dice. Nelle PORTE `km:0` vuol dire
   distanza non conosciuta. L'app scarica da Supabase solo le voci senza `scaduto:true`.
+- Veste grafica (dal 24 dicembre 2026): blocco CSS "VESTE NUOVA" in `index.html`. Un colore pieno per zona, scelto da `tinta()`:
+  verde educazione, petrolio segreteria, giallo concorsi, prugna scuole, scuro ricerca e guida, rosso il resto. Da 761 px in su il
+  menu sta di lato; da 1240 px annunci e concorsi hanno elenco a sinistra e scheda aperta a destra.
 - `sw.js`: la pagina si prende sempre prima dalla rete, la cache serve solo offline.
 - La cartella `docs/` del vecchio progetto Claude ("Lavoro Delia") **non e' in questo repository**.
   Se un fatto non e' qui o non lo hai verificato, scrivi "Non posso confermarlo".
