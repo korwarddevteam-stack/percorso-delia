@@ -27,6 +27,10 @@ Regole per le sessioni Claude Code che lavorano su questo repository. Valgono se
 - Array JS nell'index: `ANNUNCI`, `VERDETTI`, `CONCORSI`, `CANALI`, `PORTE`, `ZONE`, `COMUNALI`, `ENTI`,
   `DOVE`, piu' `TAPPE`, `PROFILO`, `GLOSSARIO` e le lettere. Lo stato personale sta in localStorage
   (oggetto `S`, con `S.io`).
+- Ricerca (dal 24 dicembre 2026): il motore e' nel blocco "MOTORE DI RICERCA" di `index.html` (parole simili in `SIMILI`,
+  filtri scritti a parole in `FRASI`). Orario, "di mattina" ed eta' si leggono da `tipo`, titolo e `pubb`: scrivi "Part time",
+  "Tempo pieno", "di mattina" o l'orario (per esempio 9-13) nel `tipo` quando l'annuncio lo dice. Nelle PORTE `km:0` vuol dire
+  distanza non conosciuta. L'app scarica da Supabase solo le voci senza `scaduto:true`.
 - `sw.js`: la pagina si prende sempre prima dalla rete, la cache serve solo offline.
 - La cartella `docs/` del vecchio progetto Claude ("Lavoro Delia") **non e' in questo repository**.
   Se un fatto non e' qui o non lo hai verificato, scrivi "Non posso confermarlo".

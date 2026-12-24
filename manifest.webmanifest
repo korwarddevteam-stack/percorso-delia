@@ -18,7 +18,7 @@
     { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Altre porte", "url": "./?vai=porte", "description": "Segreteria vicino casa e lavori aperti dal titolo" },
+    { "name": "Cerca un lavoro", "url": "./?vai=cerca", "description": "Annunci, segreterie, concorsi e scuole con un filtro" },
     { "name": "Candidature", "url": "./?vai=candidature", "description": "Il tracker delle candidature" }
   ]
 }

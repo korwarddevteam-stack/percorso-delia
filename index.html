@@ -503,8 +503,6 @@ body{
     var(--sfondo);
   background-attachment:fixed;
 }
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 main{position:relative;z-index:1}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:650;letter-spacing:-.012em;font-variation-settings:"opsz" 72}
 .sez>h2,.titolo-pagina{font-size:30px;letter-spacing:-.02em}
@@ -644,7 +642,6 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:650;letter-spacing:-.012em;font
 
 /* NEUTRO: via la sfumatura rosata */
 body{background:#F4F4F3!important;background-image:none!important}
-body::before{display:none!important}
 .bar{background:#F7F7F6!important}
 .zona-testa{background:#F7F7F6!important}
 
@@ -671,6 +668,181 @@ html,body{background-color:#F4F4F3}
 .adesso.adesso-oggi .tit{font-size:11px;letter-spacing:.1em}
 .adesso.adesso-oggi h2{font-size:22px!important;line-height:1.15!important;margin:4px 0 4px!important;text-shadow:none!important;max-width:none}
 .adesso.adesso-oggi p{font-size:14px!important;line-height:1.4;margin:0}
+
+/* ============ PULIZIA E FLUIDITA' (24 dicembre 2026) ============
+   Un solo colore forte, bordi sottili al posto delle ombre, il lavoro in vista prima delle spiegazioni. */
+:root{--ring:0 0 0 1px rgba(25,25,25,.09);--ring-su:0 0 0 1px rgba(25,25,25,.22);--filo:1px solid #E8E7E5}
+.card,.wiz-card,.tappa-testa,.confronto{border-radius:18px}
+.b,.b:hover{transform:none}
+.b{border-radius:12px;box-shadow:0 0 0 1px rgba(25,25,25,.14)}
+.b:hover{box-shadow:0 0 0 1.5px var(--indaco)}
+.b:active,.chip:active,.gr:active{opacity:.7}
+.b-pri,.b-pri:hover{background:var(--indaco);box-shadow:none}
+.b-pri:hover{background:#9C1C25}
+.b-mini{min-height:40px;padding:8px 14px;font-size:14px}
+.pill,.stato{background-image:none;font-size:12.5px;padding:3px 10px}
+.pill::after,.stato::after{display:none}
+.p-ok{background:#E3F2EA}.p-info{background:#FBE9EA}.p-ora{background:#FDF0D3}.p-no{background:#EEEBEB}
+
+/* testata: una riga sola, il percorso fatto e' un filo in fondo */
+.bar{border-bottom:0;box-shadow:0 1px 0 rgba(25,25,25,.09)}
+.bar-in{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px;position:relative}
+.logo .pallino{box-shadow:none}
+.logo span{font-family:var(--sans)}
+.avanz .q{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.barra{height:6px}.barra i{background:var(--indaco)}
+.nav{flex:0 0 auto}
+.nav button[aria-current="true"]{background:var(--indaco);box-shadow:none}
+.cerca-b{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;box-shadow:var(--ring);color:var(--ink);font-weight:600;font-size:14px}
+.cerca-b:hover{box-shadow:0 0 0 1.5px var(--indaco);color:var(--indaco)}
+@media(max-width:1100px){.logo span,.avanz-et{display:none}.avanz{flex:0 1 110px;min-width:70px}}
+@media(max-width:760px){
+  .bar-in{padding:8px 14px;gap:10px}
+  .logo{flex:1;min-width:0}.logo b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .avanz{position:absolute;left:0;right:0;bottom:-1px;min-width:0;order:0}
+  .avanz .q{display:none}.barra{height:3px;border-radius:0;background:transparent}
+  .cerca-b{width:44px;padding:0}.cerca-b span{display:none}
+  .nav{left:0;right:0;bottom:0;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 -1px 0 rgba(25,25,25,.1)}
+  .nav button{border-radius:14px;padding:6px 2px 5px;font-size:11.5px;transition:none}
+  .nav button[aria-current="true"]{background:var(--indaco-chiaro);color:var(--indaco)}
+  main{padding:16px 14px 104px}
+  #su{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:max-content;max-width:calc(100vw - 28px)}
+}
+
+/* testate di pagina compatte */
+.subnav{flex-wrap:nowrap;margin-bottom:18px;border-radius:13px}
+.subnav button{flex:1 0 auto;padding:9px 10px;min-height:42px}
+.testata{margin:0 0 10px}
+.testata h1{font-size:30px;margin:0;text-wrap:balance}
+.leggi{margin:0 0 14px;min-height:32px;color:var(--grigio);font-weight:500}
+.vista:not([hidden]){animation:entra .18s ease-out}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+
+/* file di pulsanti che scorrono di lato invece di andare a capo */
+.scorri{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:10px -2px 0}
+.scorri::-webkit-scrollbar{display:none}
+.scorri:empty{display:none}
+.chip{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:7px 14px;box-shadow:0 0 0 1px rgba(25,25,25,.13)}
+.chip[aria-pressed="true"]{background:var(--ink);box-shadow:none}
+.chip small{background:none;padding:0;margin-left:7px;color:var(--grigio);font-weight:600;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"] small{background:none;color:rgba(255,255,255,.75)}
+.chip.zero{opacity:.5}
+.chip.leva[aria-pressed="true"]{background:var(--indaco)}
+@media(max-width:760px){
+  .filtri,.filtri-stretti,.scorri{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:2px 14px}
+  .filtri::-webkit-scrollbar,.filtri-stretti::-webkit-scrollbar{display:none}
+}
+
+/* oggi */
+.adesso{border-radius:22px;background:linear-gradient(150deg,#8E1828,#C0242E 60%,#D8482C);box-shadow:none}
+.adesso::before,.adesso::after{display:none}
+.adesso h2{font-size:34px;line-height:1.1;text-shadow:none;text-wrap:balance}
+.adesso.adesso-oggi{background:none;color:var(--ink);padding:4px 2px 0!important}
+.adesso.adesso-oggi .tit{color:var(--grigio);text-transform:none;letter-spacing:0;font-size:14px}
+.adesso.adesso-oggi h2{color:var(--ink);font-size:32px!important}
+.adesso.adesso-oggi p{display:none}
+.gcerca{margin:12px 0 20px!important}
+.gcerca-in{border-width:1.5px;box-shadow:none}
+.gcerca-in:focus-within{box-shadow:0 0 0 3px var(--indaco-chiaro)}
+.wiz-card{padding:20px}
+.wiz-card::before{display:none}
+.wiz-passo{display:none}
+.wiz-domanda{font-size:22px;margin:0 0 6px}
+.wiz-card .grid{gap:0 28px}
+.wiz-card .scelta,.wiz-card .scelta:hover{border-radius:0;box-shadow:none;border-top:var(--filo);padding:14px 34px 14px 2px;gap:1px;transform:none;min-height:60px;justify-content:center}
+.wiz-card .scelta:hover h3{color:var(--indaco)}
+.scelta::after{right:8px;width:8px;height:8px}
+.scelta h3{font-size:17.5px}
+.instbar,.primavolta{box-shadow:var(--ring)}
+.instbar .ico{display:none}
+
+/* ricerca */
+.cerca-testa{display:contents}
+.cerca-testa .gcerca-in{position:sticky;top:calc(var(--bar-h,64px) + 8px);z-index:20;margin-top:8px}
+.c-stato{padding-top:4px}
+.sc .quando,.conc .meta.mono{font-family:var(--sans);font-size:13.5px}
+.c-stato{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 10px;font-weight:600;font-size:15px}
+.c-stato select{width:auto;border:0;background-color:transparent;padding:8px 4px;font-size:14px;font-weight:600;color:var(--grigio)}
+.c-nota{margin:0 0 10px;font-size:14px;color:var(--grigio)}
+.gris>.c-nota{margin:0;padding:12px 16px 0}
+.c-tit{font-size:20px;margin:24px 0 2px}
+.c-altri{display:flex;margin:14px auto 0}
+.gris{margin:0;box-shadow:none;border:var(--filo);border-radius:18px}
+#gris{margin-top:8px;box-shadow:var(--om-m)}
+.gr{display:block;padding:14px 16px;border-bottom:var(--filo)}
+.gr:last-child{border-bottom:0}
+.gr:focus-visible{outline-offset:-3px}
+.gk{display:flex;gap:10px;background:none;padding:0;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:3px}
+.gk i{font-style:normal;color:var(--grigio);font-weight:500}
+.g-uff{color:var(--mare)}.g-edu{color:var(--menta)}.g-scu{color:var(--ambra)}.g-altro{color:var(--grigio)}
+.gr b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.gr small{display:block;font-size:14px}
+.gr em{display:block;font-style:normal;font-size:13.5px;color:#444;margin-top:4px}
+mark{background:#FFE9A8;color:inherit;border-radius:3px;padding:0 1px}
+.gmore{display:block;width:100%;border:0;background:none;text-align:left;padding:14px 16px;font-size:14.5px;font-weight:600}
+button.gmore{color:var(--indaco)}
+
+/* schede: da chiuse dicono distanza, orario e data */
+.fatti{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13.5px;font-weight:600;color:#444}
+.fatti .nuovo{color:#17614A}
+.acc,.gr{content-visibility:auto;contain-intrinsic-size:auto 128px}
+#v-annunci .acc,#v-concorsi .acc,#v-private .acc,#v-canali .acc,#v-dove .acc{animation:none!important;scroll-margin-top:calc(var(--bar-h,64px) + 128px)}
+.acc::before{display:none}
+.acc.aperto{background:#fff}
+.acc>.acc-frec,.acc.aperto>.acc-frec{background:none;right:12px}
+.acc.aperto>.acc-frec::before{border-color:var(--indaco)}
+.acc h3,.acc h4{font-size:18px;padding-right:30px;text-wrap:pretty}
+.acc .pillole{padding-right:34px}
+.porta.acc{display:flex;gap:16px}
+.porta h3{margin-top:7px}
+.acc-corpo>.contatti{margin-top:14px;display:grid;gap:6px}
+.riga-cont .eti{text-transform:none;letter-spacing:0;font-size:13.5px;min-width:104px}
+.acc-corpo .azioni .b{flex:0 1 auto}
+.trovata{animation:trovata 1.8s ease-out!important}
+@keyframes trovata{0%,50%{background:#FFF3D6}100%{background:#fff}}
+.dist{width:52px}
+.dist .box,.dist .box.d2,.dist .box.d3,.dist .box.d4,.dist .box.d0{box-shadow:none;border-radius:13px;padding:8px 2px}
+.dist .box{background:#E3F2EA;color:#17614A}
+.dist .box.d2{background:#E1F1F4;color:#155A68}
+.dist .box.d3{background:#FDF0D3;color:#7A4709}
+.dist .box.d4,.dist .box.d0{background:#EEEBEB;color:#574B4F}
+.dist .n{font-size:20px}
+.dist .box .u,.dist .box.d3 .u,.dist .box.d0 .u{color:inherit;font-size:11px;text-transform:none;letter-spacing:0;line-height:1.15}
+.zona-testa .cnt{background:#E9E9E7;color:var(--ink);font-size:12.5px}
+.stella,.stella.top{background:var(--indaco-chiaro);color:var(--indaco)}
+.str{box-shadow:none;padding:6px 0 8px}
+.str input[type=search]:focus{box-shadow:0 0 0 2px var(--indaco)}
+.zona-testa.tgl{top:calc(var(--bar-h,64px) + 60px)}
+.cand-c .righe{grid-template-columns:minmax(0,1fr)}.cand-c .vl{overflow-wrap:anywhere}
+.dett-uff{margin:-6px 0 10px}
+
+/* riquadri di spiegazione: piu' bassi e piu' calmi */
+.avviso,.avviso.info{border-radius:14px;background:#fff;box-shadow:var(--ring);padding:16px 18px}
+.avviso p,.avviso ul,.avviso li,.avviso.info p,.avviso.info ul,.avviso.info li{color:#444}
+.avviso.comp{padding:11px 46px 11px 16px;margin-bottom:10px!important}
+.avviso.comp>h3{font-family:var(--sans);font-size:15px;font-weight:600;min-height:28px}
+.avviso.comp h3::before{margin-right:2px;width:7px;height:7px;border-width:2px}
+.avviso.comp .chiudi{top:9px;width:32px;height:32px}
+.tappa.corrente .tappa-testa{box-shadow:0 0 0 1.5px var(--indaco)}
+.tappa.corrente .nodo{box-shadow:none}
+.toast{box-shadow:0 8px 24px -8px rgba(25,25,25,.5)}
+.toast.on.tocca{pointer-events:auto}
+.toast button{border:0;background:none;color:#FFC9A8;font-weight:700;padding:6px 0 6px 16px}
+@media(max-width:600px){
+  .zona-testa.tgl b{flex:0 1 calc(100% - 28px)}
+  .leggi{margin-top:-6px}
+  .ann,.porta.acc,.scuola{gap:12px}
+  .ann,.porta,.conc,.sc,.scuola{padding-left:14px;padding-right:14px}
+  .acc h3,.acc h4{font-size:17px}
+  .acc-corpo>.contatti{gap:10px}
+  .acc-corpo .riga-cont{display:block;line-height:1.45}
+  .acc-corpo .riga-cont .eti{display:block}
+  .acc-corpo .riga-cont>span:not(.eti){display:block;font-size:15px}
+  .dist+div>.acc-corpo{margin-left:-64px}
+  .zona-testa.tgl{position:static}
+  .str [data-acc]{box-shadow:none;background:none;padding:8px 4px;color:var(--grigio)}
+}
 </style>
 </head>
 <body>
@@ -686,6 +858,7 @@ html,body{background-color:#F4F4F3}
       <div class="barra"><i id="barra-i"></i></div>
       <span class="q" id="barra-q">0%</span>
     </div>
+    <button type="button" class="cerca-b" id="cerca-b" aria-label="Cerca in tutta l'app"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Cerca</span></button>
     <nav class="nav" aria-label="Zone dell'app">
       <button data-g="home" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Oggi</span></button>
       <button data-g="percorso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span>Percorso</span></button>
@@ -714,11 +887,18 @@ html,body{background-color:#F4F4F3}
   <div class="gcerca" id="gcerca">
     <label for="gq" class="sr">Cerca in tutta l'app</label>
     <div class="gcerca-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="gq" type="search" autocomplete="off" placeholder="Cerca subito: un annuncio, una scuola, un concorso, una lettera...">
+    <input id="gq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Cerca: nido, segretaria, Prati...">
     <button type="button" id="gq-x" hidden aria-label="Svuota la ricerca">&times;</button></div>
     <div id="gris" class="gris" hidden></div>
+    <div class="scorri" id="rapide"></div>
   </div>
   <div id="wizard-oggi" class="wiz-posto"></div>
+
+  <div class="sez">
+    <h2>Da guardare subito</h2>
+    <p class="desc">Concorsi adatti a te che scadono entro due settimane e annunci usciti questa settimana vicino a casa.</p>
+    <div class="card" id="lista-notizie"></div>
+  </div>
 
   <div class="instbar" id="instbar" hidden>
     <div class="ico" aria-hidden="true"></div>
@@ -729,12 +909,6 @@ html,body{background-color:#F4F4F3}
     <h3>Prima cosa, trenta secondi</h3>
     <p>Scrivi il tuo nome, il telefono e la mail: servono a firmare le lettere che trovi qui dentro. Restano su questo dispositivo e non li vede nessun altro.</p>
     <div style="margin-top:12px"><button class="b b-mini" data-vai="profilo">Scrivili adesso</button></div>
-  </div>
-
-  <div class="sez">
-    <h2>Da guardare subito</h2>
-    <p class="desc">Compare solo se c'è qualcosa che vale davvero: un concorso adatto a te che scade entro due settimane, o un annuncio uscito da meno di una settimana, vicino a casa e nel tuo campo. Se non c'è niente, questo riquadro sparisce.</p>
-    <div class="card" id="lista-notizie"></div>
   </div>
 
   <div class="card pad primavolta">
@@ -921,6 +1095,20 @@ html,body{background-color:#F4F4F3}
   </div>
 </section>
 
+<!-- ===== CERCA ===== -->
+<section class="vista" id="v-cerca" hidden>
+  <div class="cerca-testa">
+    <label for="cq" class="sr">Cerca in tutta l'app</label>
+    <div class="gcerca-in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="Cosa cerchi? Lavoro, zona, ente">
+    <button type="button" id="cq-x" hidden aria-label="Svuota la ricerca">&times;</button></div>
+    <div class="scorri" id="c-tipi" role="group" aria-label="Che cosa cercare"></div>
+    <div class="scorri" id="c-filtri" role="group" aria-label="Filtri"></div>
+  </div>
+  <div class="c-stato"><span id="c-conta" role="status"></span><label for="c-ordine" class="sr">Ordina per</label><select id="c-ordine"><option value="adatti">Prima i più adatti</option><option value="nuovi">Prima i più recenti</option><option value="vicini">Prima i più vicini</option></select></div>
+  <div id="c-ris"></div>
+</section>
+
 <!-- ===== ANNUNCI ===== -->
 <section class="vista" id="v-annunci" hidden>
   <div class="sez" style="margin-top:0">
@@ -944,10 +1132,10 @@ html,body{background-color:#F4F4F3}
     </div>
     </div>
     <div id="blocco-ufficio" hidden>
-    <p class="desc" style="margin-top:6px">Segreteria e amministrazione, il mestiere che fai da dieci anni. Tengo quello che sta entro dieci chilometri in linea d'aria da Torpignattara e si raggiunge con i mezzi (metro C da Malatesta, A dopo San Giovanni, B). Quello più lontano, o senza metro, sta in fondo, chiuso. In fondo c'è anche il lavoro da casa. Gli indirizzi li ho cercati uno per uno, anche quando l'annuncio non li scriveva.</p>
+    <details class="dett dett-uff"><summary>Come ho scelto questi annunci</summary><p>Segreteria e amministrazione, il mestiere che fai da dieci anni. Tengo quello che sta entro dieci chilometri in linea d'aria da Torpignattara e si raggiunge con i mezzi (metro C da Malatesta, A dopo San Giovanni, B). Quello più lontano, o senza metro, sta in fondo, chiuso. In fondo c'è anche il lavoro da casa. Gli indirizzi li ho cercati uno per uno, anche quando l'annuncio non li scriveva.</p></details>
 
     <div class="avviso" style="margin-bottom:18px" data-chiudi="porte-testa">
-      <h3>Fermati un secondo è leggi questo</h3>
+      <h3>Fermati un secondo e leggi questo</h3>
       <p>Se in questi mesi ti sei sentita ferma, non è perché non vali abbastanza. La strada dei nidi è lenta per un motivo burocratico, un decreto che chiede certi crediti nel piano di studi, e basta. Non è un giudizio su di te.</p>
       <p>E intanto tu, in mano, hai tre cose e non una: una laurea presa a 107 studiando mentre lavoravi, un diploma di ragioniere, e dieci anni veri di segreteria in società serie. Non sei una che comincia adesso. Sei una che sa già fare due mestieri diversi.</p>
       <p>Qui sotto ci sono le segreterie trovate nelle ultime settimane, ricontrollate a ogni giro: quelle chiuse le tolgo. E nel filtro «OEPAC e sociale», qui accanto, c'è il lavoro educativo nel sociale: quella porta il regolamento di Roma Capitale te la apre oggi, con la laurea che hai già, senza aspettare nessun corso. Non è poco. Comincia da una sola cosa, e falla oggi.</p>
@@ -2554,7 +2742,17 @@ function carica(){
 function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify(S)); }catch(e){ storageOk=false; statoStorage(); } }
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove("on"),2400); }
+function toast(m, annulla){
+  const t=$("#toast"); t.textContent=m; t.classList.toggle("tocca", !!annulla);
+  if(annulla){ const b=document.createElement("button"); b.type="button"; b.textContent="Annulla"; b.addEventListener("click",()=>{ t.classList.remove("on"); annulla(); }); t.appendChild(b); }
+  t.classList.add("on"); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove("on"), annulla?6000:2400);
+}
+/* "Non mi interessa": si toglie subito, ma per qualche secondo si puo' tornare indietro */
+function nascondi(id){
+  const rifai=()=>{ salva(); renderFiltri(); renderAnnunci(); renderNotizie(); };
+  S.nascosti.push(id); rifai();
+  toast("Tolto dalla bacheca", ()=>{ S.nascosti=S.nascosti.filter(x=>x!==id); rifai(); });
+}
 function statoStorage(){
   const el=$("#stato-storage"); if(!el) return;
   el.textContent = storageOk
@@ -2577,7 +2775,7 @@ const ICONE = {
 const GRUPPI = [
   {id:"home", t:"Oggi", viste:["home"], d:"La pagina da cui partire. Ti fa due domande e ti porta dove serve, e ti mostra le notizie del giorno."},
   {id:"percorso", t:"Percorso", viste:["percorso","esei"], d:"Le otto tappe da fare, con le spunte, e tutto sul corso ESEI che serve per lavorare al nido."},
-  {id:"lavoro", t:"Trova lavoro", viste:["annunci","concorsi","private"], d:"Tutti i posti dove puoi candidarti: annunci (educativi e di segreteria o ufficio), concorsi e scuole private vicino casa."},
+  {id:"lavoro", t:"Trova lavoro", viste:["annunci","concorsi","private","cerca"], d:"Tutti i posti dove puoi candidarti: annunci (educativi e di segreteria o ufficio), concorsi e scuole private vicino casa."},
   {id:"candidati", t:"Candidati", viste:["lettere","candidature"], d:"Le lettere già scritte da copiare e l'elenco di quello che hai mandato, con cosa fare dopo."},
   {id:"info", t:"Guida e dati", viste:["aiuto","dove","canali","profilo"], d:"Questa guida, i siti dove cercare, i canali del Comune e della scuola, e i tuoi dati."}
 ];
@@ -2586,7 +2784,8 @@ const VISTE = {
   esei:{s:"Corso ESEI", t:"Il corso ESEI", d:"Cosa manca alla tua laurea per lavorare al nido, quanto costa e cosa chiedere prima di iscriverti."},
   annunci:{s:"Annunci", t:"Annunci di lavoro", d:"Offerte vere trovate per te, con la distanza da casa. Scegli il tipo: nido, infanzia, OEPAC e sociale, extrascolastico, a domicilio, oppure segreteria e ufficio."},
   concorsi:{s:"Concorsi", t:"Concorsi pubblici", d:"Bandi con una scadenza fissa e una domanda da fare online. Per ognuno ti dico se il tuo titolo basta."},
-  private:{s:"Scuole private", t:"Scuole private vicino casa", d:"Scuole a cui puoi scrivere anche se non hanno annunci aperti, con la mail della segreteria già trovata."},
+  private:{s:"Scuole", t:"Scuole private vicino casa", d:"Scuole a cui puoi scrivere anche se non hanno annunci aperti, con la mail della segreteria già trovata."},
+  cerca:{s:"Cerca", t:"Cerca", d:"Cerca in tutta l'app: annunci, segreterie, concorsi, scuole, siti e pagine."},
   lettere:{s:"Lettere pronte", t:"Lettere pronte", d:"Scegli a chi scrivi, metti il nome della struttura e copia il testo. Firma e contatti si mettono da soli."},
   candidature:{s:"Le mie candidature", t:"Le mie candidature", d:"Tutto quello che hai mandato, a che punto è e cosa fare dopo."},
   aiuto:{s:"Guida", t:"Guida all'app", d:"Come trovare le cose in fretta e cosa vuol dire ogni etichetta colorata."},
@@ -2605,19 +2804,33 @@ function renderTestata(v){
     sub.hidden = false;
     sub.innerHTML = g.viste.map(x=>'<button role="tab" data-sv="'+x+'" aria-selected="'+(x===v)+'">'+esc(VISTE[x].s)+'</button>').join("");
   } else { sub.hidden = true; sub.innerHTML = ""; }
-  document.getElementById("testata").innerHTML =
-    '<div class="testata-ico">'+ICONE[g.id]+'</div>'
-    + '<div style="min-width:0"><div class="briciole">'+esc(g.t)+'</div><h1>'+esc(info.t)+'</h1></div>';
+  document.getElementById("testata").innerHTML = '<h1>'+esc(info.t)+'</h1>';
 }
-function vai(v){
+let vistaOra = "home";
+function vai(v, indietro){
   if(!document.getElementById("v-"+v)) v = "home";
-  const g = gruppoDi(v);
+  const g = gruppoDi(v), cambia = v !== vistaOra;
+  /* ogni pagina entra nella cronologia: il tasto Indietro del telefono torna alla pagina di prima, allo stesso punto */
+  if(cambia && !indietro){
+    try{ history.replaceState({v:vistaOra, y:window.scrollY}, ""); history.pushState({v, y:0}, ""); }catch(e){}
+  }
+  vistaOra = v;
   document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-current", String(b.dataset.g===g.id)));
   document.querySelectorAll(".vista").forEach(s=>{ s.hidden = s.id !== ("v-"+v); });
   renderTestata(v);
   if(v==="home"){ wizStep="iniziale"; renderWizard(); }
-  window.scrollTo({top:0,behavior:"smooth"});
+  if(v==="cerca") disegnaCerca();
+  if(v==="percorso") requestAnimationFrame(riempiRail);
+  window.scrollTo({top:indietro ? (indietro.y||0) : 0, behavior:cambia?"instant":"smooth"});
 }
+try{ history.scrollRestoration = "manual"; }catch(e){}
+window.addEventListener("popstate", ev=>{
+  /* se c'e' un foglio aperto, Indietro chiude quello e resta sulla pagina */
+  const f=document.getElementById("foglio"), c=document.getElementById("cond");
+  if(!f.hidden || !c.hidden){ chiudiFoglio(); chiudiCondividi(); try{ history.pushState({v:vistaOra, y:window.scrollY}, ""); }catch(e){} return; }
+  const st = ev.state && ev.state.v ? ev.state : {v:"home", y:0};
+  vai(st.v, st);
+});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
   const g = GRUPPI.find(x=>x.id===b.dataset.g) || GRUPPI[0];
   vai(g.viste[0]);
@@ -2733,8 +2946,9 @@ function parseDataIt(s){
   if(mese==null) return null;
   return new Date(Number(m[3]), mese, Number(m[1]));
 }
-function giorniDa(d){ return Math.round((Date.now()-d.getTime())/86400000); }
-function giorniA(d){ return Math.round((d.getTime()-Date.now())/86400000); }
+/* si contano i giorni di calendario, da mezzanotte: cosi "oggi" resta oggi anche di pomeriggio */
+function giorniDa(d){ return Math.round((new Date().setHours(0,0,0,0)-d.getTime())/86400000); }
+function giorniA(d){ return -giorniDa(d); }
 
 /* Un passo alla volta: una domanda sola, poi le opzioni portano dritte
    alla sezione giusta oppure a un'altra domanda. Lo stato non si salva:
@@ -2797,59 +3011,261 @@ function renderWizard(){
   if(back) back.addEventListener("click", ()=>{ wizStep="iniziale"; renderWizard(); });
 }
 
-/* Ricerca globale dal wizard: trova in tutta l'app e porta dritto al risultato. */
-function indiceGlobale(){
-  const r=[];
-  tutti().forEach(a=>r.push({k:"Annuncio",t:a.titolo,s:a.ente+", "+a.zona,x:(a.tipo||"")+" "+a.cat,v:"annunci",l:"lista-annunci",q:a.ente}));
-  CONCORSI.filter(c=>!c.scaduto).forEach(c=>r.push({k:"Concorso",t:c.titolo,s:c.ente,x:c.zona||"",v:"concorsi",l:"lista-concorsi",q:c.ente}));
-  PORTE.filter(p=>!p.scaduto).forEach(p=>r.push({k:"Ufficio",t:p.t,s:p.ente+", "+p.zona,x:p.tipo||"",v:"annunci",f:"ufficio",l:"lista-porte",q:p.ente}));
-  ZONE.forEach(z=>(z.scuole||[]).forEach(sc=>r.push({k:"Scuola privata",t:sc.n,s:sc.ind+", "+z.nome,x:(sc.gradi||"")+" "+(sc.mail||""),v:"private",l:"lista-scuole",q:sc.n})));
-  CANALI.forEach(c=>r.push({k:"Canale pubblico",t:c.t,s:c.quando||"",x:c.d||"",v:"canali",l:"lista-canali",q:c.t.split(",")[0]}));
-  DOVE.forEach(d=>r.push({k:"Dove cercare",t:d.n,s:d.forza||d.tipo||"",x:d.d||"",v:"dove",l:"lista-dove",q:d.n}));
-  Object.keys(VISTE).forEach(k=>r.push({k:"Pagina",t:VISTE[k].t,s:VISTE[k].d,x:VISTE[k].s,v:k}));
-  r.push({k:"Pagina",t:"Lettere pronte",s:"Candidatura, messa a disposizione, mail per scuole e uffici",x:"lettera candidatura mad cv",v:"lettere"});
-  TAPPE.forEach(t=>r.push({k:"Tappa",t:"Tappa "+t.n+": "+t.titolo,s:"Il tuo percorso",x:"",v:"percorso"}));
-  return r;
+/* ===== MOTORE DI RICERCA (24 dicembre 2026) =====
+   Cerca in tutta l'app. Capisce singolari e plurali, parole simili (asilo e nido) ed errori di battitura.
+   "part time", "vicino casa", "di mattina" e "nuovi" scritti nella ricerca accendono il filtro giusto. */
+const SIMILI = [
+  ["segretari","segreteri","amministrativ","impiegat","backoffice"],
+  ["receptionist","reception","accoglienza","accettazione","centralin"],
+  ["educatric","educator","maestr","insegnant"],
+  ["nido","nidi","asil"],
+  ["ragionier","contabil","commercialist","fatturazion"],
+  ["legal","avvocat","notai","notaril"],
+  ["medic","dentist","odontoiatr","sanitari","clinic","poliambulator"],
+  ["doposcuola","extrascolastic","ludotec","compiti"],
+  ["oepac","aec","disabil"],
+  ["supplenz","supplent","sostituzion","mad"],
+  ["remoto","smartworking","telelavor"],
+  ["palestr","fitness","sportiv"],
+  ["concors","band"]
+];
+const VUOTE = new Set("di a da in per un una uno il la lo le gli i e ed o con su del della dei delle dello degli al alla allo ai alle nel nella che lavoro lavori annuncio annunci offerta offerte cerco cercasi cerca vorrei posto posti roma".split(" "));
+const FRASI = [
+  ["part", /\bpart[ -]?time\b/g],
+  ["matt", /\b(di|la|solo) mattin[ao]\b|\bmattin[ao]\b/g],
+  ["vic",  /\bvicin[oai]( a)?( casa)?\b/g],
+  ["nuovi",/\bnuov[ieao]\b|\brecenti\b|\bultim[ie]\b/g]
+];
+function parole(s){
+  return norma(s).replace(/\bl[- ]?19\b/g,"l19").replace(/part[ -]?time/g,"parttime").replace(/smart[ -]?working/g,"smartworking")
+    .replace(/back[ -]?office/g,"backoffice")
+    .replace(/(\S+ |^)da (casa|remoto)\b/g,(t,p)=>/^(lontan|vicin|distan|chilometr|km|minut|passi)/.test(p)?t:p+"remoto").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
 }
-function cercaGlobale(qs){
-  const tok = norma(qs).split(" ").filter(Boolean); if(!tok.length) return [];
-  const ORD = {"Annuncio":0,"Concorso":1,"Ufficio":2,"Scuola privata":3,"Canale pubblico":4,"Dove cercare":5,"Pagina":6,"Tappa":7};
-  return indiceGlobale().map(e=>{
-    const T=norma(e.t), S=norma(e.s), X=norma(e.x);
-    if(!tok.every(w=>T.includes(w)||S.includes(w)||X.includes(w))) return null;
-    const p = tok.filter(w=>T.includes(w)).length;
-    return {e, sc: p*10 - (ORD[e.k]||0)};
-  }).filter(Boolean).sort((a,b)=>b.sc-a.sc).map(x=>x.e);
-}
-function vaiRisultato(e){
-  if(e.v==="annunci"){ filtro=e.f||"tutti"; if(e.f==="ufficio") famPorte="tutte"; renderFiltri(); renderAnnunci(); }
-  wizStep="iniziale";
-  vai(e.v);
-  if(e.l){
-    setTimeout(()=>{
-      const inp=document.querySelector('.str[data-l="'+e.l+'"] input');
-      if(inp){ inp.value=e.q; inp.dispatchEvent(new Event("input",{bubbles:true})); inp.closest(".str").scrollIntoView({behavior:"smooth",block:"start"}); }
-    }, 120);
+function radice(w){ return w.length>=5 ? w.replace(/[aeiou]+$/,"") : w; }
+/* quante lettere cambiano tra due parole (scambi compresi), fino a max */
+function scarto(a,b,max){
+  if(Math.abs(a.length-b.length)>max) return 9;
+  let p2=null, p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const r=[i];
+    for(let j=1;j<=b.length;j++){
+      r[j]=Math.min(p[j]+1, r[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(p2 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) r[j]=Math.min(r[j], p2[j-2]+1);
+    }
+    p2=p; p=r;
   }
+  return p[b.length];
+}
+/* Per una parola cercata: quali parole dell'indice vanno bene, e quanto (1 uguale, meno se solo simile). */
+function abbina(t, vocab){
+  const ok=new Map(), rt=radice(t); let esatta=false;
+  vocab.forEach(w=>{ if(w===t){ ok.set(w,1); esatta=true; } else if(w.length>=5 && t.length>=5 && radice(w)===rt){ ok.set(w,.95); esatta=true; } });
+  vocab.forEach(w=>{ if(!ok.has(w) && t.length>1 && w.startsWith(t) && (!esatta || w.length-t.length<=2)) ok.set(w,.7); });
+  const trovata=ok.size>0;
+  const gr=SIMILI.find(g=>g.some(m=>t.startsWith(m) || (t.length>=4 && m.startsWith(t))));
+  if(gr) vocab.forEach(w=>{ if(!ok.has(w) && gr.some(m=>w.startsWith(m))) ok.set(w,.35); });
+  if(trovata || t.length<4 || /\d/.test(t)) return {ok};
+  const max=ok.size||t.length<=5?1:2; let best=max+1, scelta=null;
+  vocab.forEach(w=>{ if(w.length<4) return; const d=scarto(t,w,max); if(d<best){ best=d; scelta=w; } });
+  return scelta ? {ok:abbina(scelta, vocab).ok, corretta:scelta} : {ok};
+}
+/* docs: [{w: Map parola -> peso}]. Rende {ris:[{doc, punti, diretto}], corrette} con le schede che hanno tutte le parole. */
+function trova(docs, vocab, q){
+  let tok=parole(q); const utili=tok.filter(t=>!VUOTE.has(t) && t.length>1); if(utili.length) tok=utili;
+  tok=[...new Set(tok)]; if(!tok.length) return {ris:docs.map(doc=>({doc,punti:0,diretto:true})), corrette:[], luci:[]};
+  const ab=tok.map(t=>abbina(t,vocab)), ris=[];
+  docs.forEach(doc=>{
+    let punti=0, diretto=true;
+    for(const {ok} of ab){
+      let m=0, dir=false;
+      doc.w.forEach((peso,w)=>{ const k=ok.get(w); if(!k) return; m=Math.max(m,k*peso); if(k>=.7 && peso>=3) dir=true; });
+      if(!m) return; punti+=m; if(!dir) diretto=false;
+    }
+    ris.push({doc,punti,diretto});
+  });
+  const luci=[]; ab.forEach(({ok})=>ok.forEach((k,w)=>{ if(k>=.7) luci.push(w); }));
+  return {ris, corrette:ab.map((x,i)=>x.corretta?[tok[i],x.corretta]:null).filter(Boolean), luci};
+}
+function mappa(campi){
+  const w=new Map(); campi.forEach(([s,peso])=>parole(s).forEach(p=>{ if(!(w.get(p)>=peso)) w.set(p,peso); })); return w;
+}
+function vocabolario(docs){ const v=new Set(); docs.forEach(d=>d.w.forEach((_,p)=>v.add(p))); return v; }
+
+/* Orario ed eta' dell'annuncio, letti dai campi che ci sono gia'. Se non c'e' scritto, non si dice niente. */
+function fatti(titolo, tipo, pubb){
+  const s=norma((tipo||"")+" | "+(titolo||"")), o=s.match(/part[ -]?time|tempo pieno|full[ -]?time/);
+  const part=!!o && o[0].startsWith("part"), pieno=!!o && !part, data=dataPubb({pubb}), gg=data?giorniDa(new Date(data)):null;
+  const mista=/\bo (a )?part[ -]?time|part[ -]?time o (a )?(tempo )?pieno/.test(s);
+  /* di mattina: lo dicono loro, oppure il primo orario scritto comincia entro le 9 e finisce entro le 14 */
+  const h=s.match(/\b(\d{1,2})(?:[:.]\d\d)? ?(?:-|alle) ?(\d{1,2})(?:[:.]\d\d)?\b(?! oppure)/), orario=!!h && +h[1]>=7 && +h[1]<=10 && +h[2]>=11 && +h[2]<=14;
+  const matt=part && !/a volte di mattina|mattina (o|e) |tra mattina/.test(s) && (/di mattina/.test(s) || orario);
+  return {part:part||mista, pieno, mista, matt, data, gg, fisso:/\btempo indeterminato/.test(s) && !/\bdeterminato|possibile/.test(s)};
+}
+function etaTesto(gg){ return gg==null||gg<0 ? "" : gg===0 ? "uscito oggi" : gg===1 ? "uscito ieri" : gg+" giorni fa"; }
+function fattiHtml(f){
+  const l=[f.mista?"Tempo pieno o part time":f.matt?"Part time di mattina":f.part?"Part time":f.pieno?"Tempo pieno":"", f.fisso?"Indeterminato":"", etaTesto(f.gg)].filter(Boolean);
+  return l.length ? '<div class="fatti">'+l.map((x,i)=>'<span'+(i===l.length-1 && f.gg!=null && f.gg>=0 && f.gg<=7?' class="nuovo"':'')+'>'+x+'</span>').join("")+'</div>' : '';
+}
+/* Il campo km vale 0 quando la distanza non si conosce: non vuol dire "vicino". */
+function distPorta(x){ return !x.km ? 0 : x.km<=3 ? 1 : x.km<=6 ? 2 : x.km<=10 ? 3 : 4; }
+
+const TIPI = [["tutto","Tutto"],["edu","Educativo"],["uff","Segreteria"],["conc","Concorsi"],["scu","Scuole"],["altro","Siti e pagine"]];
+const FILTRI = [["vic","Entro 6 km"],["part","Part time"],["matt","Di mattina"],["nuovi","Questa settimana"]];
+let _indice = null;
+function indice(){
+  if(_indice) return _indice;
+  const r=[], add=(e,campi)=>{ e.w=mappa([[e.t,10],[e.s,7],[e.k,3]].concat(campi)); r.push(e); };
+  tutti().forEach(a=>{ const v=a.verdetto||VERDETTI[a.id]; add({g:"edu",k:(ETICAT[a.cat]||ETICAT.extra)[1],t:a.titolo,s:a.ente+", "+zonaBreve(a.zona),nota:a.note||"",v:"annunci",l:"lista-annunci",id:a.id,
+    d:a.dist||0, f:fatti(a.titolo,a.tipo,a.pubb), extra:(v&&v[0]==="ok"?3:0)-(v&&v[0]==="no"?3:0)-(a.escluso||a.cat==="dom"?6:0)}, [[a.zona,7],[a.tipo,4],[a.note,1]]); });
+  PORTE.filter(p=>!p.scaduto && !S.nascosti.includes(p.id)).forEach(p=>add({g:"uff",k:"Segreteria",t:p.t,s:p.ente+", "+zonaBreve(p.zona),nota:p.d||"",v:"annunci",ff:"ufficio",l:"lista-porte",id:p.id,
+    d:distPorta(p), km:p.km, f:fatti(p.t,p.tipo,p.pubb), extra:p.stato==="top"?3:p.stato==="buono"?1:0}, [[p.zona,7],[p.tipo,4],[p.d,1]]));
+  CONCORSI.filter(c=>!c.scaduto).forEach(c=>add({g:"conc",k:"Concorso",t:c.titolo,s:c.ente+(c.scadenza?", scade il "+c.scadenza.split(",")[0]:""),nota:c.note||"",v:"concorsi",l:"lista-concorsi",id:c.id,
+    d:c.dist||0, f:fatti(c.titolo,c.tipo,c.pubb), extra:c.adatto===false?-6:2}, [[c.zona,7],[c.tipo,4],[c.titoloRichiesto,2],[c.note,1]]));
+  ZONE.forEach(z=>(z.scuole||[]).forEach(s=>add({g:"scu",k:"Scuola privata",t:s.n,s:s.ind+", "+z.nome,nota:s.nota||"",v:"private",l:"lista-scuole",id:s.n}, [[s.gradi,4],[z.cap,4],[s.mail,2],[s.nota,1]])));
+  ENTI.forEach(x=>add({g:"scu",k:"Ente di formazione",t:x.n,s:x.ind+", "+x.zona,nota:x.d||"",v:"private",l:"lista-enti",id:x.n}, [[x.mail,2],[x.d,1]]));
+  CANALI.forEach(c=>add({g:"altro",k:"Canale pubblico",t:c.t,s:c.quando||"",nota:c.d||"",v:"canali",l:"lista-canali",id:c.t}, [[c.d,1]]));
+  DOVE.forEach(d=>add({g:"altro",k:"Dove cercare",t:d.n,s:d.forza||d.tipo||"",nota:d.d||"",v:"dove",l:"lista-dove",id:d.n}, [[d.d,1]]));
+  Object.keys(VISTE).filter(k=>k!=="cerca").forEach(k=>add({g:"altro",k:"Pagina",t:VISTE[k].t,s:VISTE[k].d,nota:"",v:k}, [[k==="lettere"?"lettera candidatura mad cv mail curriculum":VISTE[k].s,4]]));
+  TAPPE.forEach(t=>add({g:"altro",k:"Tappa",t:"Tappa "+t.n+": "+t.titolo,s:"Il tuo percorso",nota:"",v:"percorso",tappa:t.id}, [[t.voci.map(v=>v.t).join(" "),1]]));
+  return _indice = {docs:r, vocab:vocabolario(r)};
+}
+const PASSA = { vic:e=>e.g==="scu"||e.d===1||e.d===2, part:e=>!!e.f&&e.f.part, matt:e=>!!e.f&&e.f.matt, nuovi:e=>!!e.f&&e.f.gg!=null&&e.f.gg>=0&&e.f.gg<=7 };
+/* stato della ricerca: resta finche' l'app e' aperta, cosi tornando indietro la ritrovi */
+const C = {q:"", g:"tutto", f:{}, ord:"adatti", quanti:25};
+function cercaTutto(q, f, ord){
+  let testo=norma(q); const fil=Object.assign({},f), scritti={};
+  FRASI.forEach(([k,re])=>{ const t=testo.replace(re," "); if(t!==testo){ testo=t; fil[k]=scritti[k]=true; } });
+  testo=testo.trim();
+  const ind=indice(), r=trova(ind.docs, ind.vocab, testo);
+  const attivi=Object.keys(fil).filter(k=>fil[k]);
+  const cerca=!!parole(testo).length;
+  const senza=r.ris.filter(x=>attivi.every(k=>k==="vic"||PASSA[k](x.doc)));
+  const ris=fil.vic ? senza.filter(x=>PASSA.vic(x.doc)) : senza;
+  /* a parita' di parole contano la vicinanza a casa e il part time */
+  const extra=x=>(x.doc.extra||0)+([0,2,1.5,.5,0][x.doc.d||0])+(x.doc.f&&x.doc.f.part?1:0);
+  const recente=(a,b)=>((b.doc.f||{}).data||0)-((a.doc.f||{}).data||0);
+  const dist=x=>x.doc.km||[99,2.9,5.9,9.9,50][x.doc.d||0];
+  const ORDINE={ adatti:(a,b)=>(b.punti+extra(b)-a.punti-extra(a))||recente(a,b), nuovi:recente, vicini:(a,b)=>dist(a)-dist(b)||recente(a,b) };
+  ris.sort((a,b)=>(cerca ? (b.diretto-a.diretto) : 0) || ORDINE[ord||"adatti"](a,b));
+  return {ris, corrette:r.corrette, luci:cerca?r.luci:[], fil, scritti, ignote:fil.vic ? senza.filter(x=>x.doc.d===0).length : 0, cerca};
+}
+/* il testo con le parole trovate in evidenza */
+function evidenzia(s, luci){
+  if(!luci.length) return esc(s);
+  const set=new Set(luci);
+  return String(s).split(/([A-Za-z\u00C0-\u00FF0-9]+)/).map((p,i)=>i%2 && set.has(norma(p)) ? '<mark>'+esc(p)+'</mark>' : esc(p)).join("");
+}
+/* se la parola sta solo nelle note, mostra la frase dove compare */
+function estratto(e, luci){
+  if(!luci.length || !e.nota) return "";
+  const set=new Set(luci), testa=new Set(parole(e.t+" "+e.s));
+  if(luci.some(w=>testa.has(w))) return "";
+  const re=/[A-Za-z\u00C0-\u00FF0-9]+/g; let m;
+  while((m=re.exec(e.nota))) if(set.has(norma(m[0]))){
+    const a=Math.max(0,e.nota.lastIndexOf(" ",Math.max(0,m.index-50))), b=Math.min(e.nota.length,m.index+90);
+    return '<em>'+(a?"... ":"")+evidenzia(e.nota.slice(a,b).trim(), luci)+(b<e.nota.length?"...":"")+'</em>';
+  }
+  return "";
+}
+function rigaRis(x, luci){
+  const e=x.doc, km=e.km ? "circa "+String(e.km).replace(".",",")+" km" : ({1:"entro 3 km",2:"3-6 km",3:"6-10 km",4:"oltre 10 km"}[e.d]||"");
+  return '<button type="button" class="gr" data-r="'+indice().docs.indexOf(e)+'"><span class="gk g-'+e.g+'">'+esc(e.k)+(km?'<i>'+km+'</i>':'')+'</span><b>'+evidenzia(e.t,luci)+'</b><small>'+evidenzia(e.s,luci)+'</small>'
+    + estratto(e,luci) + (e.f?fattiHtml(e.f):'') + '</button>';
+}
+function nota(r){ return r.corrette.map(([a,b])=>'Non trovo "'+esc(a)+'": ho cercato <b>'+esc(b)+'</b>.').join(" "); }
+
+function disegnaCerca(){
+  const inp=document.getElementById("cq"); if(inp.value!==C.q) inp.value=C.q;
+  document.getElementById("cq-x").hidden=!C.q;
+  const r=cercaTutto(C.q, C.f, C.ord), n={tutto:r.ris.length};
+  r.ris.forEach(x=>{ n[x.doc.g]=(n[x.doc.g]||0)+1; });
+  document.getElementById("c-tipi").innerHTML=TIPI.map(([k,l])=>'<button type="button" class="chip'+(n[k]?'':' zero')+'" data-ct="'+k+'" aria-pressed="'+(C.g===k)+'">'+l+'<small>'+(n[k]||0)+'</small></button>').join("");
+  document.getElementById("c-filtri").innerHTML=FILTRI.map(([k,l])=>'<button type="button" class="chip leva" data-cf="'+k+'" aria-pressed="'+!!r.fil[k]+'">'+l+'</button>').join("");
+  document.getElementById("c-ordine").value=C.ord;
+  const l=C.g==="tutto" ? r.ris : r.ris.filter(x=>x.doc.g===C.g);
+  document.getElementById("c-conta").textContent=l.length===1 ? "1 risultato" : l.length+" risultati";
+  const el=document.getElementById("c-ris"), avv=nota(r);
+  let h=avv ? '<p class="c-nota">'+avv+'</p>' : '';
+  if(r.ignote) h+='<p class="c-nota">'+(r.ignote===1?"Un altro non dice dove si lavora: resta fuori":"Altri "+r.ignote+" non dicono dove si lavora: restano fuori")+' finché tieni acceso Entro 6 km.</p>';
+  if(l.length){
+    const vis=l.slice(0,C.quanti), taglio=r.cerca ? vis.findIndex(x=>!x.diretto) : -1;
+    const blocco=a=>'<div class="gris">'+a.map(x=>rigaRis(x,r.luci)).join("")+'</div>';
+    h+= taglio<0 ? blocco(vis) : (taglio ? blocco(vis.slice(0,taglio)) : '')+'<h2 class="c-tit">Potrebbero c\'entrare</h2><p class="c-nota">Usano parole simili, oppure ne parlano solo nella descrizione.</p>'+blocco(vis.slice(taglio));
+    if(l.length>vis.length) h+='<button type="button" class="b c-altri" id="c-altri">Mostra altri '+Math.min(25,l.length-vis.length)+'</button>';
+  }else{
+    h+='<div class="card vuoto"><b>Non ho trovato niente.</b><br>'+(Object.values(r.fil).some(Boolean)||C.g!=="tutto" ? 'Prova a togliere un filtro.' : 'Prova con una parola sola: un mestiere, una zona o il nome di un ente.')
+      + '<div style="margin-top:14px"><button type="button" class="b" id="c-pulisci">Togli i filtri</button></div></div>';
+  }
+  el.innerHTML=h;
+}
+function apriCerca(p){ Object.assign(C, {q:"", g:"tutto", f:{}, ord:"adatti", quanti:25}, p); vai("cerca"); if(vistaOra==="cerca") disegnaCerca(); }
+/* scorciatoie sotto la ricerca di Oggi, con i numeri veri del giorno */
+const RAPIDE = [["Usciti questa settimana",{f:{nuovi:true},ord:"nuovi"}],["Vicino e part time",{f:{vic:true,part:true}}],["Segreteria di mattina",{g:"uff",f:{matt:true}}],["Lavoro educativo",{g:"edu"}],["Concorsi",{g:"conc"}]];
+function renderRapide(){
+  const el=document.getElementById("rapide"); if(!el) return; _indice=null;
+  el.innerHTML=RAPIDE.map(([t,p],i)=>{ const n=cercaTutto("",p.f||{}).ris.filter(x=>!p.g||x.doc.g===p.g).length; return n?'<button type="button" class="chip" data-rap="'+i+'">'+t+'<small>'+n+'</small></button>':''; }).join("");
+}
+/* Porta alla scheda giusta: apre gruppi e sezioni che la contengono, la apre e la mette in vista. */
+function vaiRisultato(e){
+  if(e.v==="annunci"){ filtro=e.ff||e.f&&typeof e.f==="string"&&e.f||"tutti"; if(filtro==="ufficio") famPorte="tutte"; renderFiltri(); renderAnnunci(); }
+  if(e.tappa && !S.aperte.includes(e.tappa)){ S.aperte.push(e.tappa); salva(); renderPercorso(); }
+  vai(e.v);
+  if(e.tappa){ const d=document.querySelectorAll("#rail details.tappa")[TAPPE.findIndex(t=>t.id===e.tappa)]; if(d) d.scrollIntoView({behavior:"instant",block:"center"}); return; }
+  if(!e.l) return;
+  const inp=document.querySelector('.str[data-l="'+e.l+'"] input'); if(inp) inp.value="";
+  ristruttura();
+  const card=[...document.querySelectorAll("#"+e.l+" [data-id]")].find(x=>x.dataset.id===e.id); if(!card) return;
+  for(let p=card.parentElement; p && p.id!=="v-"+e.v; p=p.parentElement){
+    if(p.tagName==="DETAILS") p.open=true;
+    if(p.classList.contains("gruppo-corpo")) p.previousElementSibling.classList.remove("chiuso");
+    if(p.classList.contains("sez-corpo") && p.hidden) p.previousElementSibling.click();
+  }
+  apriChiudi(card,true);
+  card.scrollIntoView({behavior:"instant",block:"start"});
+  card.classList.add("trovata"); setTimeout(()=>card.classList.remove("trovata"),1800);
+}
+/* ricerca dentro una lista: stesse regole, solo per nascondere le schede che non c'entrano */
+function filtraSchede(carte, q){
+  if(!q) return null;
+  const docs=carte.map(c=>c._doc || (c._doc={c, w:mappa([[c.textContent,3]])}));
+  const r=trova(docs, vocabolario(docs), q).ris, dir=r.filter(x=>x.diretto);
+  return new Set((dir.length?dir:r).map(x=>x.doc.c));
 }
 (function(){
-  const q=document.getElementById("gq"), box=document.getElementById("gris"), x=document.getElementById("gq-x");
-  if(!q) return;
-  let ris=[];
+  const q=document.getElementById("gq"), box=document.getElementById("gris"), x=document.getElementById("gq-x"), cq=document.getElementById("cq");
   function disegna(){
-    const v=q.value.trim(); x.hidden=!v;
-    if(!v){ box.hidden=true; box.innerHTML=""; return; }
-    ris=cercaGlobale(v);
-    box.hidden=false;
-    box.innerHTML = ris.length
-      ? ris.slice(0,8).map((e,i)=>'<button type="button" class="gr" data-i="'+i+'"><span class="gk">'+esc(e.k)+'</span><b>'+esc(e.t)+'</b><small>'+esc(e.s)+'</small></button>').join("")
-        + (ris.length>8 ? '<div class="gmore">e altri '+(ris.length-8)+': scrivi una parola in più per restringere</div>' : '')
-      : '<div class="gmore">Niente con queste parole. Prova con una sola parola (per esempio "nido", "legale", "Pigneto").</div>';
+    const v=q.value.trim(); x.hidden=!v; box.hidden=!v;
+    if(!v){ box.innerHTML=""; return; }
+    const r=cercaTutto(v,{}), av=nota(r);
+    box.innerHTML=(av?'<p class="c-nota">'+av+'</p>':'')
+      + (r.ris.length ? r.ris.slice(0,5).map(e=>rigaRis(e,r.luci)).join("")+'<button type="button" class="gmore" data-tutti="1">'+(r.ris.length>5?"Vedi tutti i "+r.ris.length+" risultati":"Apri la ricerca con i filtri")+'</button>'
+        : '<div class="gmore">Niente con queste parole. Prova con una sola: "nido", "legale", "Pigneto".</div>');
   }
+  const apriTutti=()=>{ const v=q.value.trim(); if(!v) return; q.value=""; disegna(); q.blur(); apriCerca({q:v}); };
   q.addEventListener("input", disegna);
   x.addEventListener("click",()=>{ q.value=""; disegna(); q.focus(); });
-  box.addEventListener("click",ev=>{ const b=ev.target.closest(".gr"); if(!b) return; const e=ris[Number(b.dataset.i)]; q.value=""; disegna(); vaiRisultato(e); });
-  q.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ const f=box.querySelector(".gr"); if(f){ ev.preventDefault(); f.click(); } } });
+  q.addEventListener("keydown",ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); apriTutti(); } });
+  let att=0;
+  cq.addEventListener("input",()=>{ C.q=cq.value; C.quanti=25; cancelAnimationFrame(att); att=requestAnimationFrame(disegnaCerca); });
+  cq.addEventListener("keydown",ev=>{ if(ev.key==="Enter") cq.blur(); });
+  document.getElementById("c-ordine").addEventListener("change",ev=>{ C.ord=ev.target.value; disegnaCerca(); });
+  document.getElementById("cerca-b").addEventListener("click",()=>{ vai("cerca"); cq.focus({preventScroll:true}); });
+  document.addEventListener("click",ev=>{
+    const t=ev.target.closest("[data-r],[data-tutti],[data-ct],[data-cf],[data-rap],#cq-x,#c-altri,#c-pulisci"); if(!t) return;
+    if(t.dataset.r!=null){ vaiRisultato(indice().docs[Number(t.dataset.r)]); return; }
+    if(t.dataset.tutti){ apriTutti(); return; }
+    if(t.dataset.rap!=null){ apriCerca(JSON.parse(JSON.stringify(RAPIDE[Number(t.dataset.rap)][1]))); return; }
+    if(t.id==="cq-x"){ C.q=""; cq.focus(); }
+    else if(t.id==="c-altri"){ C.quanti+=25; }
+    else if(t.id==="c-pulisci"){ C.f={}; C.g="tutto"; FRASI.forEach(([,re])=>{ C.q=norma(C.q).replace(re," ").trim(); }); }
+    else if(t.dataset.ct){ C.g=t.dataset.ct; C.quanti=25; }
+    else {
+      /* un filtro scritto a parole si spegne togliendo quelle parole */
+      const k=t.dataset.cf, re=FRASI.find(x=>x[0]===k)[1], acceso=t.getAttribute("aria-pressed")==="true";
+      C.f[k]=!acceso; if(acceso) C.q=norma(C.q).search(re)>=0 ? norma(C.q).replace(re," ").replace(/ +/g," ").trim() : C.q; C.quanti=25;
+    }
+    disegnaCerca();
+  });
 })();
 document.addEventListener("keydown", ev=>{
   if(ev.key==="Escape"){ chiudiFoglio(); return; }
@@ -2861,7 +3277,7 @@ document.addEventListener("keydown", ev=>{
 function renderNotizie(){
   const el = document.getElementById("lista-notizie"); if(!el) return;
   const scadenze = CONCORSI
-    .filter(c=>c.adatto!==false && !(c.dist>=4))
+    .filter(c=>!c.scaduto && c.adatto!==false && !(c.dist>=4))
     .map(c=>({c, d:parseDataIt(c.scadenza)}))
     .filter(x=>x.d && giorniA(x.d)>=0 && giorniA(x.d)<=14)
     .sort((x,y)=>x.d-y.d);
@@ -2891,10 +3307,30 @@ function renderNotizie(){
   /* porta alla scheda giusta, con la categoria dell'annuncio e non l'ultimo filtro usato */
   el.querySelectorAll("[data-apri]").forEach(b=>b.addEventListener("click",()=>{
     const [t,id] = b.dataset.apri.split(":");
-    if(t==="c"){ const c=CONCORSI.find(x=>x.id===id); if(c) vaiRisultato({v:"concorsi",l:"lista-concorsi",q:c.ente}); return; }
-    const a=tutti().find(x=>x.id===id); if(a) vaiRisultato({v:"annunci",f:a.cat,l:"lista-annunci",q:a.ente});
+    if(t==="c"){ const c=CONCORSI.find(x=>x.id===id); if(c) vaiRisultato({v:"concorsi",l:"lista-concorsi",id:c.id}); return; }
+    const a=tutti().find(x=>x.id===id); if(a) vaiRisultato({v:"annunci",f:a.cat,l:"lista-annunci",id:a.id});
   }));
   const box = el.closest(".sez"); if(box) box.hidden = !html;
+  renderRapide();
+}
+
+/* ===== SCHEDA DI UN LAVORO =====
+   La stessa per gli annunci educativi e per la segreteria. Da chiusa dice quanto e' lontano, che orario e'
+   e quando e' uscito. Il resto si apre con un tocco. */
+function quadroDist(d, km){
+  const [n,u] = km ? [String(km).replace(".",","),"km circa"] : ETI[d];
+  return '<div class="dist"><div class="box d'+d+'"><div class="n">'+n+'</div><span class="u">'+u+'</span></div></div>';
+}
+function zonaBreve(z){ return String(z||"").replace(/^Roma,\s*/,"").split(/, circa|, stima|, l'indirizzo|: l'indirizzo|, il quartiere/)[0]; }
+function schedaLavoro(o){
+  return '<div class="'+o.cls+' acc" data-acc="1" data-id="'+esc(o.id)+'">'+o.quadro
+    + '<div style="flex:1;min-width:0"><div class="pillole">'+o.pill+'</div>'
+    + '<h3 tabindex="0" role="button" aria-expanded="false">'+esc(o.titolo)+'</h3>'
+    + '<div class="meta">'+esc(o.ente)+', '+esc(zonaBreve(o.zona))+'</div>'
+    + fattiHtml(o.f)
+    + '<div class="acc-corpo">'+(o.prima||'')
+    + '<div class="contatti">'+riga("Dove", o.zona)+riga("Distanza", o.kmt)+riga("Orario e paga", o.tipo)+riga("Pubblicato", o.pubb)+'</div>'
+    + o.corpo+'<div class="azioni">'+o.azioni+'</div></div></div><i class="acc-frec" aria-hidden="true"></i></div>';
 }
 
 /* ===== ANNUNCI ===== */
@@ -2955,33 +3391,26 @@ function renderAnnunci(){
   const el = $("#lista-annunci");
   const dentro = l.filter(a=>a.dist!==4), fuori = l.filter(a=>a.dist===4);
   const mk = (a, bande)=>{
-    const [n,u] = ETI[a.dist||0];
-    const cls = "box d"+(a.dist||0);
     const [clc,txc] = ETICAT[a.cat] || ETICAT.extra;
-    const cat = '<span class="pill '+clc+'">'+txc+'</span>';
+    const v = a.verdetto||VERDETTI[a.id];
     let sep = "";
     if(bande && a.cat!=="socio" && BANDE[a.cat] && !bandaFatta[a.cat]){ bandaFatta[a.cat] = true; sep = BANDE[a.cat]; }
-    return sep + '<div class="ann"><div class="dist"><div class="'+cls+'"><div class="n">'+n+'</div><span class="u">'+u+'</span></div></div>'
-      + '<div style="flex:1;min-width:0"><div class="pillole">'+cat+(a.escluso?'<span class="pill p-no">non fa per te</span>':'')+'</div>'
-      + '<h3>'+esc(a.titolo)+'</h3>'
-      + '<div class="meta">'+esc(a.ente)+', '+esc(a.zona)+(a.tipo?', '+esc(a.tipo).toLowerCase():'')+'</div>'
-      + (a.km?'<div class="meta" style="margin-top:2px"><b>'+String(a.km).replace(".",",")+' km in linea d\'aria</b> da Torpignattara (coordinate di Google Maps)</div>':'')
-      + '<div class="meta mono" style="font-size:11.5px;margin-top:2px">'+(a.pubb ? 'pubblicato il '+esc(a.pubb)+(a.fonte?' su '+esc(a.fonte):'') : (a.fonte?esc(a.fonte):'senza data'))+'</div>'
-      + (()=>{const v=a.verdetto||VERDETTI[a.id]; if(!v) return ''; const L={ok:'Vale la pena',forse:'Da verificare',no:'Poco adatto'}[v[0]]||'';
-          return '<div class="verd v-'+v[0]+'"><b>'+L+'</b><span>'+esc(v[1])+'</span></div>';})()
-      + (a.note?'<details class="dett"><summary>Tutti i dettagli</summary><p>'+esc(a.note)+'</p></details>':'')
-      + '<div class="azioni">'
-      + (a.url?'<a class="b b-mini" href="'+esc(a.url)+'" target="_blank" rel="noopener">Apri l\'annuncio</a>'+cercaIndeed(a.url,a.ente,a.titolo):'')
-      + '<button class="b b-mini" data-sh="a:'+esc(a.id)+'">Condividi</button>'
+    return sep + schedaLavoro({cls:"ann", id:a.id, quadro:quadroDist(a.dist||0), titolo:a.titolo, ente:a.ente, zona:a.zona, tipo:a.tipo,
+      kmt:a.km ? String(a.km).replace(".",",")+" km in linea d'aria da Torpignattara (coordinate di Google Maps)" : "",
+      pubb:a.pubb ? a.pubb : (a.fonte||"senza data"), f:fatti(a.titolo, a.tipo, a.pubb),
+      pill:(v&&v[0]==="ok"?'<span class="pill p-ok">vale la pena</span>':'')+'<span class="pill '+clc+'">'+txc+'</span>'+(a.escluso||(v&&v[0]==="no")?'<span class="pill p-no">'+(a.escluso?'non fa per te':'poco adatto')+'</span>':''),
+      prima:v ? '<div class="verd v-'+v[0]+'"><b>'+({ok:'Vale la pena',forse:'Da verificare',no:'Poco adatto'}[v[0]]||'')+'</b><span>'+esc(v[1])+'</span></div>' : '',
+      corpo:a.note?'<details class="dett"><summary>Tutti i dettagli</summary><p>'+esc(a.note)+'</p></details>':'',
+      azioni:(a.url?'<a class="b b-mini b-pri" href="'+esc(a.url)+'" target="_blank" rel="noopener">Apri l\'annuncio</a>'+cercaIndeed(a.url,a.ente,a.titolo):'')
       + '<button class="b b-mini" data-tr="'+esc(a.id)+'">Aggiungi al tracker</button>'
-      + '<button class="b b-mini b-no" data-hd="'+esc(a.id)+'">Non mi interessa</button>'
-      + '</div></div></div>';
+      + '<button class="b b-mini" data-sh="a:'+esc(a.id)+'">Condividi</button>'
+      + '<button class="b b-mini b-no" data-hd="'+esc(a.id)+'">Non mi interessa</button>'});
   };
   el.innerHTML = l.length ? (filtro==="socio" ? BANDE.socio : "") + dentro.map(a=>mk(a,true)).join("")
     + (fuori.length ? '<details class="archivio"><summary>Oltre i 10 km, da tenere da parte ('+fuori.length+')</summary>'+fuori.map(a=>mk(a,false)).join("")+'</details>' : '')
     : '<div class="vuoto">Niente in questa categoria.<br>Il prossimo aggiornamento automatico ne porter\u00E0 altri, oppure aggiungine uno tu.</div>';
   const c = document.getElementById("conta"); if(c) c.textContent = l.length + (l.length===1?" annuncio":" annunci");
-  el.querySelectorAll("[data-hd]").forEach(b=>b.addEventListener("click",()=>{ S.nascosti.push(b.dataset.hd); salva(); renderAnnunci(); renderNotizie(); toast("Tolto dalla bacheca"); }));
+  el.querySelectorAll("[data-hd]").forEach(b=>b.addEventListener("click",()=>nascondi(b.dataset.hd)));
   el.querySelectorAll("[data-tr]").forEach(b=>b.addEventListener("click",()=>{
     const a = tutti().find(x=>x.id===b.dataset.tr);
     S.candidature.push({id:"c"+Date.now(), ente:a.ente, ruolo:a.titolo, canale:"Annuncio online", data:"", stato:"dainviare", azione:"Inviare CV e lettera", azioneData:"", note:a.url||""});
@@ -3002,7 +3431,7 @@ $("#an-salva").addEventListener("click",()=>{
 const PILLP = {fatto:["p-ok","ce l'hai già"], top:["p-ok","guarda questo per primo"], buono:["p-info","in linea con te"],
                attenzione:["p-ora","leggi bene prima"], prepara:["p-info","da preparare"]};
 const TESTE = {
-  A:["Segreteria part time, vicino casa","Quello che sai già fare, entro il raggio. In ordine di quanto ti somigliano"],
+  A:["Segreteria e ufficio","Quello che sai già fare, dal più recente"],
   B:["Segreteria dentro la scuola e nel pubblico","Le stesse mani, in un altro posto. Non sono annunci: sono strade da aprire tu"],
   C:["Oltre i 10 km o senza metro, da tenere da parte","Buoni lavori, ma lontani o difficili da raggiungere senza un mezzo diretto. Li tengo per non nasconderti niente"],
   D:["Da casa, anche part time o a obiettivo","Pochi e da leggere con attenzione: molti annunci da casa sono vendite o truffe. Non pagare mai per candidarti, diffida di chi promette guadagni facili o chiede soldi, e controlla chi è il datore di lavoro"]
@@ -3029,25 +3458,19 @@ function renderPorte(){
     html += '<div class="zona-testa" id="porte-'+f.toLowerCase()+'"><b>'+tit+'</b><span>'+sot+'</span></div>';
     html += gruppo.map(x=>{
       const [cl,tx] = PILLP[x.stato] || PILLP.buono;
-      return '<div class="porta"><div class="pillole"><span class="pill '+cl+'">'+tx+'</span>'
-        + '<span class="pill p-no">'+esc(x.kmt)+'</span></div>'
-        + '<h3>'+esc(x.t)+'</h3>'
-        + '<div class="meta">'+esc(x.ente)+', '+esc(x.zona)+(x.tipo?'. '+esc(x.tipo):'')+'</div>'
-        + (x.pubb?'<div class="data">annuncio pubblicato il '+esc(x.pubb)+' su Indeed</div>':'')
-        + '<p>'+esc(x.d)+'</p>'
-        + (x.fonte?'<p class="fonte">'+esc(x.fonte)+'</p>':'')
-        + '<div class="azioni">'
-        + (x.url?'<a class="b b-mini" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link||"Apri l'annuncio")+'</a>'+cercaIndeed(x.url,x.ente,x.t):'')
-        + '<button class="b b-mini" data-sh="p:'+esc(x.id)+'">Condividi</button>'
+      const d = distPorta(x);
+      return schedaLavoro({cls:"porta", id:x.id, quadro:x.fam==="B" ? '' : quadroDist(d, x.km), titolo:x.t, ente:x.ente, zona:x.zona, tipo:x.tipo,
+        kmt:x.kmt, pubb:x.pubb, f:fatti(x.t, x.tipo, x.pubb),
+        pill:'<span class="pill '+cl+'">'+tx+'</span>',
+        corpo:'<p>'+esc(x.d)+'</p>'+(x.fonte?'<p class="fonte">'+esc(x.fonte)+'</p>':''),
+        azioni:(x.url?'<a class="b b-mini b-pri" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.link||"Apri l'annuncio")+'</a>'+cercaIndeed(x.url,x.ente,x.t):'')
         + '<button class="b b-mini" data-trp="'+esc(x.id)+'">Aggiungi al tracker</button>'
-        + '<button class="b b-mini b-no" data-hdp="'+esc(x.id)+'">Non mi interessa</button>'
-        + '</div></div>';
+        + '<button class="b b-mini" data-sh="p:'+esc(x.id)+'">Condividi</button>'
+        + '<button class="b b-mini b-no" data-hdp="'+esc(x.id)+'">Non mi interessa</button>'});
     }).join("");
   });
   el.innerHTML = html || '<div class="vuoto">Hai tolto tutto da questa pagina.<br>Il prossimo aggiornamento automatico ne porterà altre.</div>';
-  el.querySelectorAll("[data-hdp]").forEach(b=>b.addEventListener("click",()=>{
-    S.nascosti.push(b.dataset.hdp); salva(); renderPorte(); toast("Tolto da questa pagina");
-  }));
+  el.querySelectorAll("[data-hdp]").forEach(b=>b.addEventListener("click",()=>nascondi(b.dataset.hdp)));
   el.querySelectorAll("[data-trp]").forEach(b=>b.addEventListener("click",()=>{
     const x = PORTE.find(y=>y.id===b.dataset.trp); if(!x) return;
     S.candidature.push({id:"c"+Date.now(), ente:x.ente, ruolo:x.t, canale:"Lavoro d'ufficio", data:"",
@@ -3062,7 +3485,7 @@ function renderConcorsi(){
   const PILLC = {true:["p-ok","il titolo ce l'hai già"], false:["p-no","fuori profilo"]};
   const scheda = c=>{
     const [cl,tx] = PILLC[c.adatto] || ["p-ora","da verificare"];
-    return '<div class="conc"><div class="pillole"><span class="pill '+cl+'">'+tx+'</span>'
+    return '<div class="conc" data-id="'+esc(c.id)+'"><div class="pillole"><span class="pill '+cl+'">'+tx+'</span>'
       + (c.postiN?'<span class="pill p-info">'+c.postiN+(c.postiN===1?" posto":" posti")+'</span>':'')
       + '</div>'
       + '<h3>'+esc(c.titolo)+'</h3>'
@@ -3119,7 +3542,7 @@ function renderScuole(){
     + z.scuole.map(s => {
       const iniz = s.n.replace(/^(L'|Il |La )/,"").charAt(0).toUpperCase();
       const primaMail = s.mail || "";
-      return '<div class="scuola"><div class="stella'+(s.top?' top':'')+'">'+esc(iniz)+'</div>'
+      return '<div class="scuola" data-id="'+esc(s.n)+'"><div class="stella'+(s.top?' top':'')+'">'+esc(iniz)+'</div>'
         + '<div style="flex:1;min-width:0">'
         + '<h4>'+esc(s.n)+'</h4>'
         + '<div class="ind">'+esc(s.ind)+'. '+esc(s.gradi)+'.</div>'
@@ -3170,7 +3593,7 @@ function renderScuole(){
 
   const e = $("#lista-enti");
   if(e) e.innerHTML = ENTI.map(x =>
-    '<div class="scuola"><div class="stella'+(x.forte?' top':'')+'">'+esc(x.n.charAt(0))+'</div>'
+    '<div class="scuola" data-id="'+esc(x.n)+'"><div class="stella'+(x.forte?' top':'')+'">'+esc(x.n.charAt(0))+'</div>'
     + '<div style="flex:1;min-width:0">'
     + '<h4>'+esc(x.n)+'</h4>'
     + '<div class="ind">'+esc(x.ind)+'. '+esc(x.zona)+'.</div>'
@@ -3204,7 +3627,7 @@ function renderScuole(){
 function renderDove(){
   const el = $("#lista-dove"); if(!el) return;
   el.innerHTML = DOVE.map(c =>
-    '<div class="sc"><div class="pillole"><span class="pill '+(c.tipo.indexOf("pubblico")>=0?"p-ok":"p-info")+'">'+esc(c.tipo)+'</span></div>'
+    '<div class="sc" data-id="'+esc(c.n)+'"><div class="pillole"><span class="pill '+(c.tipo.indexOf("pubblico")>=0?"p-ok":"p-info")+'">'+esc(c.tipo)+'</span></div>'
     + '<h3>'+esc(c.n)+'</h3><div class="quando">'+esc(c.forza)+'</div>'
     + '<p>'+esc(c.d)+'</p>'
     + '<div style="margin-top:13px;display:flex;gap:8px;flex-wrap:wrap">'
@@ -3294,7 +3717,7 @@ $("#c-salva").addEventListener("click",()=>{
 const PILL = {ora:["p-ora","fallo ora"], ok:["p-ok","sempre attivo"], info:["p-info","da sapere"], chiuso:["p-no","chiuso"]};
 const schedaCanale = c=>{
   const [cl,tx]=PILL[c.stato];
-  return '<div class="sc"><div class="pillole"><span class="pill '+cl+'">'+tx+'</span></div>'
+  return '<div class="sc" data-id="'+esc(c.t)+'"><div class="pillole"><span class="pill '+cl+'">'+tx+'</span></div>'
     + '<h3>'+esc(c.t)+'</h3><div class="quando">'+esc(c.quando)+'</div><p>'+esc(c.d)+'</p>'
     + '<div style="margin-top:13px"><a class="b b-mini" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.link)+'</a></div></div>';
 };
@@ -3656,6 +4079,8 @@ document.addEventListener("click", async ev=>{
    Lo stesso elenco riempie la pagina Guida, così le spiegazioni sono scritte una volta sola. */
 const GLOSSARIO = [
   {g:"Negli annunci: che tipo di lavoro", voci:[
+    {c:"p-ok", t:"vale la pena", d:"L'ho letto e ti somiglia: comincia da questi. Aprendo la scheda trovi il perché."},
+    {c:"p-no", t:"poco adatto", d:"C'è qualcosa che non torna con quello che cerchi. Aprendo la scheda trovi il perché."},
     {c:"p-ok", t:"Nido 0-3", d:"Lavoro al nido, con bambini da zero a tre anni. Per molti di questi posti serve anche il corso ESEI: leggi bene cosa chiede l'annuncio."},
     {c:"p-info", t:"Infanzia 3-6", d:"Scuola dell'infanzia, bambini da tre a sei anni. Qui la tua laurea basta già."},
     {c:"p-ora", t:"OEPAC e sociale", d:"Lavoro da educatrice fuori dalla sezione: affiancare a scuola bambini con disabilità, comunità per minori, centri. Il titolo che serve ce l'hai già."},
@@ -3682,8 +4107,7 @@ const GLOSSARIO = [
     {c:"p-ora", t:"leggi bene prima", d:"C'è un dettaglio che pesa, come l'orario, la distanza o la paga. È scritto nella scheda: leggilo prima di rispondere."},
     {c:"p-info", t:"da preparare", d:"Non è un annuncio da rispondere oggi: è una strada da preparare per più avanti."},
     {c:"p-ok", t:"ce l'hai già", d:"Un requisito che hai già in mano: non devi fare niente."},
-    {c:"p-no", t:"da casa", d:"Lavoro da remoto: non c'è una sede. Leggi nella scheda che tipo di contratto è e chi è il datore di lavoro."},
-    {c:"p-no", t:"4,5 km", d:"La seconda etichetta grigia dice quanto è lontano da casa, in linea d'aria, oppure con quale metro ci arrivi."}
+    {c:"p-no", t:"da casa", d:"Lavoro da remoto: non c'è una sede. Leggi nella scheda che tipo di contratto è e chi è il datore di lavoro."}
   ]},
   {g:"Nei canali pubblici", voci:[
     {c:"p-ora", t:"fallo ora", d:"È una strada aperta adesso: conviene muoversi subito."},
@@ -3740,7 +4164,6 @@ function spiega(el){
   if(/^\d+ post/.test(txt)) return INDICE[norma("1 posto")] && {html: copia, d: INDICE[norma("1 posto")].d};
   if(/gia fatta/.test(txt)) return {html: copia, d: INDICE[norma("ce l'hai già")].d};
   if(/scegli tu/.test(txt)) return {html: copia, d:"Qui non c'è una sede fissa: le scuole dove lavorare le scegli tu quando fai la domanda."};
-  if(el.closest(".porta")) return {html: copia, d: INDICE[norma("4,5 km")].d};
   return null;
 }
 function apriFoglio(info){
@@ -3767,20 +4190,21 @@ function renderGuida(){
     + '<p class="desc">Le liste sono lunghe, quindi le schede stanno chiuse e si vede solo il titolo.</p>'
     + '<div class="card pad"><ul style="margin:0;padding-left:20px;font-size:14.5px;color:#444444">'
     + '<li style="margin-bottom:6px"><b>Tocca una scheda</b> per aprirla e leggere tutto; toccala di nuovo per chiuderla. Il pulsante <b>Apri tutte</b> le apre insieme.</li>'
-    + '<li style="margin-bottom:6px"><b>Cerca</b>: scrivi una parola (una zona, il nome di uno studio, "legale", "part time") e restano solo le schede che la contengono.</li>'
+    + '<li style="margin-bottom:6px"><b>Cerca</b>, in alto in ogni pagina: scrivi come parli, per esempio "segretaria part time vicino casa". Capisce le parole simili (asilo e nido, maestra ed educatrice) e gli errori di battitura. Sotto ci sono i filtri: entro 6 km, part time, di mattina, usciti questa settimana.</li>'
+    + '<li style="margin-bottom:6px"><b>Cerca dentro una lista</b>: sopra ogni elenco c\'è una casella che lascia solo le schede con quelle parole.</li>'
     + '<li style="margin-bottom:6px"><b>Filtri</b>: sopra le liste ci sono i pulsanti a pillola. Negli Annunci scegli il tipo di lavoro; con «Segreteria e ufficio» scegli poi il gruppo (vicino casa, scuola e pubblico, fuori raggio, da casa).</li>'
     + '<li style="margin-bottom:6px"><b>Gruppi</b> con la freccia: tocca il titolo del gruppo per chiuderlo o aprirlo.</li>'
     + '<li><b>Sezioni con la freccia</b> in Corso ESEI, Scuole private, Dove cercare e I miei dati: sono chiuse, si aprono con un tocco.</li>'
     + '</ul></div></div>';
   h += '<div class="sez"><h2>Cosa vogliono dire le etichette</h2>'
-    + '<p class="desc">Le trovi sulle schede, con un piccolo punto interrogativo. Toccale lì dove sono e ti spiego cosa vogliono dire, oppure apri qui sotto il gruppo che ti interessa.</p>';
+    + '<p class="desc">Le trovi sulle schede. Toccale lì dove sono e ti spiego cosa vogliono dire, oppure apri qui sotto il gruppo che ti interessa.</p>';
   GLOSSARIO.forEach(gr=>{
     h += '<details class="card glos"><summary><b>'+esc(gr.g)+'</b><span>'+gr.voci.length+' etichette</span></summary>'
       + gr.voci.map(v=>'<div class="glos-riga"><div class="glos-et">'+etichettaHtml(v, gr)+'</div><p>'+esc(v.d)+'</p></div>').join("")
       + '</details>';
   });
   h += '</div><div class="sez"><h2>I riquadri colorati con la freccia</h2>'
-    + '<p class="desc">Dentro le pagine trovi dei riquadri gialli o rosa con un titolo è una piccola freccia. Sono le spiegazioni lunghe: toccali per aprirli, toccali di nuovo per chiuderli. Con la x in alto a destra li togli del tutto, e li rimetti dalla pagina I miei dati.</p></div>';
+    + '<p class="desc">Dentro le pagine trovi dei riquadri gialli o rosa con un titolo e una piccola freccia. Sono le spiegazioni lunghe: toccali per aprirli, toccali di nuovo per chiuderli. Con la x in alto a destra li togli del tutto, e li rimetti dalla pagina I miei dati.</p></div>';
   el.innerHTML = h;
 }
 
@@ -3796,10 +4220,10 @@ function semplificaSezioni(){
     if(d && d.classList.contains("desc")){
       d.classList.add("nascosta");
       const b = document.createElement("button");
-      b.type = "button"; b.className = "leggi"; b.textContent = "Leggi la spiegazione completa";
+      b.type = "button"; b.className = "leggi"; b.textContent = "Come funziona questa pagina";
       b.addEventListener("click", ()=>{
         const aperta = !d.classList.toggle("nascosta");
-        b.textContent = aperta ? "Chiudi la spiegazione" : "Leggi la spiegazione completa";
+        b.textContent = aperta ? "Chiudi la spiegazione" : "Come funziona questa pagina";
       });
       d.after(b);
     }
@@ -3923,12 +4347,13 @@ function applicaRicerche(){
     const lista = document.getElementById(b.l); if(!lista) return;
     const inp = bar.querySelector("input"); const q = norma(inp.value);
     const carte = Array.from(lista.querySelectorAll(b.sel));
+    const dentro = filtraSchede(carte, q);
     let vis = 0;
     carte.forEach(c=>{
-      const ok = !q || norma(c.textContent).indexOf(q) >= 0;
+      const ok = !dentro || dentro.has(c);
       c.classList.toggle("fuori", !ok); if(ok) vis++;
     });
-    if(b.ex) document.querySelectorAll(b.ex).forEach(r=>r.classList.toggle("fuori", !!q && norma(r.textContent).indexOf(q) < 0));
+    if(b.ex){ const righe = Array.from(document.querySelectorAll(b.ex)), ok = filtraSchede(righe, q); righe.forEach(r=>r.classList.toggle("fuori", !!ok && !ok.has(r))); }
     lista.querySelectorAll(".zona-testa.tgl").forEach(h=>{
       const c = h.nextElementSibling;
       const n = c ? c.querySelectorAll(b.sel+":not(.fuori)").length : 0;
@@ -3945,7 +4370,7 @@ function applicaRicerche(){
     if(bar._vuoto){
       const mostra = !!q && vis===0 && carte.length>0;
       bar._vuoto.hidden = !mostra;
-      if(mostra) setT(bar._vuoto, 'Nessun risultato per "'+inp.value.trim()+'". Prova con una parola sola.');
+      if(mostra) setT(bar._vuoto, 'Nessun risultato per "'+inp.value.trim()+'". Prova con una parola sola, oppure usa Cerca in alto.');
     }
     const bt = bar.querySelector("[data-acc]");
     if(bt){
@@ -4015,11 +4440,12 @@ const DB_URL = "https://qvgvxxmvifhgmvfggvkr.supabase.co";
 const DB_KEY = "sb_publishable_ijmCWSwRcMoMFyxZfBiuxw_0sXfMm9r";
 const CHIAVE_DATI = "percorso-delia-dati-v1";
 const LISTE = { annunci:ANNUNCI, concorsi:CONCORSI, canali:CANALI, porte:PORTE, zone:ZONE, comunali:COMUNALI, enti:ENTI, dove:DOVE };
+const SCADONO = ["annunci","concorsi","porte"];
 let statoDati = { origine:"incluso", data:"" };
 function applicaDati(liste){
   for(const k in LISTE){
     const v = liste && liste[k];
-    if(Array.isArray(v) && v.length) LISTE[k].splice(0, LISTE[k].length, ...v);
+    if(Array.isArray(v) && (v.length || SCADONO.includes(k))) LISTE[k].splice(0, LISTE[k].length, ...v);
   }
 }
 function dataIt(iso){
@@ -4044,7 +4470,7 @@ async function caricaDati(){
     const ac = new AbortController(); const t = setTimeout(()=>ac.abort(), 8000);
     const h = { apikey: DB_KEY };
     const [r1, r2] = await Promise.all([
-      fetch(DB_URL + "/rest/v1/voci?select=lista,dati&order=lista.asc,ordine.asc", { headers:h, signal:ac.signal }),
+      fetch(DB_URL + "/rest/v1/voci?select=lista,dati&or=(dati->>scaduto.is.null,dati->>scaduto.neq.true)&order=lista.asc,ordine.asc", { headers:h, signal:ac.signal }),
       fetch(DB_URL + "/rest/v1/meta?select=chiave,valore", { headers:h, signal:ac.signal })
     ]);
     clearTimeout(t);
@@ -4052,6 +4478,8 @@ async function caricaDati(){
     const righe = await r1.json(), meta = await r2.json();
     if(!Array.isArray(righe) || !righe.length) throw new Error("vuoto");
     const liste = {}; righe.forEach(r=>{ (liste[r.lista] = liste[r.lista] || []).push(r.dati); });
+    // Gli scaduti non si scaricano: se in un elenco sono scaduti tutti, l'elenco e' vuoto davvero.
+    SCADONO.forEach(k=>{ if(!liste[k]) liste[k] = []; });
     const m = {}; (Array.isArray(meta) ? meta : []).forEach(x=>{ m[x.chiave] = x.valore; });
     const firma = ()=>JSON.stringify(Object.keys(LISTE).map(k=>LISTE[k]));
     const prima = firma();
