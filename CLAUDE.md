@@ -34,6 +34,11 @@ Regole per le sessioni Claude Code che lavorano su questo repository. Valgono se
 - Veste grafica (dal 24 dicembre 2026): blocco CSS "VESTE NUOVA" in `index.html`. Un colore pieno per zona, scelto da `tinta()`:
   verde educazione, petrolio segreteria, giallo concorsi, prugna scuole, scuro ricerca e guida, rosso il resto. Da 761 px in su il
   menu sta di lato; da 1240 px annunci e concorsi hanno elenco a sinistra e scheda aperta a destra.
+- Curriculum (dal 25 dicembre 2026): pagina `v-curriculum` nella zona Candidati, blocco "CURRICULUM" in `index.html`. Due versioni
+  (`CV_TIPI`: edu e seg), stesse esperienze (`CV_LAVORI`), PDF scritto dall'app senza librerie (`cvPdf()`). Il repository e' pubblico:
+  **mai scrivere nel codice telefono, email, indirizzo o le date dei lavori d'ufficio di Delia.** Stanno solo sul suo dispositivo
+  (`S.io`, `S.cv`) e ci arrivano a mano o con il link personale `?vai=curriculum#cv=...`. Se cambia un titolo o un'esperienza,
+  aggiornare sia `PROFILO` sia `CV_LAVORI`/`CV_ATT`.
 - `sw.js`: la pagina si prende sempre prima dalla rete, la cache serve solo offline.
 - La cartella `docs/` del vecchio progetto Claude ("Lavoro Delia") **non e' in questo repository**.
   Se un fatto non e' qui o non lo hai verificato, scrivi "Non posso confermarlo".

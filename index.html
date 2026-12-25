@@ -1012,6 +1012,18 @@ details.archivio>summary{background:none;padding:14px 2px}
   body.due #su{display:none}
   body.due footer{width:calc(var(--col) + 64px)}
 }
+/* ============ CURRICULUM (25 dicembre 2026) ============ */
+.cv-due{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+@media(max-width:1000px){.cv-due{grid-template-columns:minmax(0,1fr)}}
+.cv-due details{border-top:1px solid var(--nebbia);margin-top:16px;padding-top:12px}
+.cv-due summary{cursor:pointer;font-weight:600;min-height:32px}
+.cv-riga{margin-top:12px}
+.cv-mia{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:10px;font-size:14.5px}
+#cv-foglio{font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.45;color:#1F1D1E;overflow-wrap:anywhere}
+#cv-foglio h3{font:700 25px/1.2 Arial,Helvetica,sans-serif;letter-spacing:0}
+#cv-foglio h4{font:700 14.5px/1.3 Arial,Helvetica,sans-serif;letter-spacing:0;color:#C0242E;border-bottom:1px solid #D8D6D3;padding-bottom:4px;margin:20px 0 8px}
+#cv-foglio p{margin:0 0 7px}
+#cv-foglio .g{color:#5A5A5E}
 </style>
 </head>
 <body>
@@ -1593,6 +1605,37 @@ Cerco un incarico come insegnante di scuola dell'infanzia o educatrice nei servi
   </div>
 </section>
 
+<!-- ===== CURRICULUM ===== -->
+<section class="vista" id="v-curriculum" hidden>
+  <div class="sez" style="margin-top:0">
+    <h2>Il tuo curriculum</h2>
+    <p class="desc">Scegli la versione, controlla l'anteprima e scarica il PDF da allegare. Le esperienze vengono dal tuo CV. Le date dei lavori d'ufficio e i tuoi contatti restano solo su questo telefono o su questo computer, perché il sito è pubblico.</p>
+    <div class="filtri" id="cv-tipi"></div>
+    <div class="cv-due">
+      <div class="card pad">
+        <div class="avviso" id="cv-manca" style="margin-bottom:16px" hidden></div>
+        <div><label for="cv-profilo">Presentazione, le prime righe che leggono</label><textarea id="cv-profilo" rows="8" spellcheck="true"></textarea></div>
+        <div class="cv-riga"><label for="cv-disp">Disponibilità</label><input id="cv-disp"></div>
+        <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap">
+          <button class="b b-pri" id="cv-pdf">Scarica il PDF</button>
+          <button class="b" id="cv-ripristina">Rimetti il testo di partenza</button>
+        </div>
+        <details id="cv-det-date"><summary>Le date dei lavori</summary><div id="cv-date"></div></details>
+        <details><summary>Aggiungi un'esperienza</summary>
+          <div id="cv-mie"></div>
+          <div class="cv-riga"><label for="cv-n-tipo">Che lavoro è</label><select id="cv-n-tipo"><option value="edu">Educativo o scuola</option><option value="seg">Segreteria o ufficio</option></select></div>
+          <div class="cv-riga"><label for="cv-n-ruolo">Ruolo</label><input id="cv-n-ruolo" placeholder="Es. Docente di scuola dell'infanzia, supplenza"></div>
+          <div class="cv-riga"><label for="cv-n-dove">Dove</label><input id="cv-n-dove" placeholder="Es. Istituto Comprensivo ..., Roma"></div>
+          <div class="cv-riga"><label for="cv-n-quando">Quando</label><input id="cv-n-quando" placeholder="Es. gennaio 2027 - in corso"></div>
+          <div class="cv-riga"><label for="cv-n-cosa">Cosa facevi (facoltativo)</label><input id="cv-n-cosa"></div>
+          <div style="margin-top:12px"><button class="b" id="cv-aggiungi">Aggiungi al curriculum</button></div>
+        </details>
+      </div>
+      <div class="card pad"><div class="tit" style="margin-bottom:14px">Anteprima</div><div id="cv-foglio"></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== PROFILO ===== -->
 <!-- ===== GUIDA ===== -->
 <section class="vista" id="v-aiuto" hidden>
@@ -1602,7 +1645,7 @@ Cerco un incarico come insegnante di scuola dell'infanzia o educatrice nei servi
 <section class="vista" id="v-profilo" hidden>
   <div class="sez" style="margin-top:0" id="i-tuoi-dati">
     <h2>I tuoi dati</h2>
-    <p class="desc">Servono solo a firmare le lettere. Restano su questo telefono o su questo computer, non vengono spediti da nessuna parte e non li vede nessun altro. Li scrivi una volta e non ci pensi più.</p>
+    <p class="desc">Servono solo a firmare le lettere e a intestare il curriculum. Restano su questo telefono o su questo computer, non vengono spediti da nessuna parte e non li vede nessun altro. Li scrivi una volta e non ci pensi più.</p>
     <div class="card pad">
       <div class="campi">
         <div><label for="io-nome">Nome e cognome</label><input id="io-nome" placeholder="Come firmi le mail"></div>
@@ -2971,7 +3014,7 @@ const GRUPPI = [
   {id:"home", t:"Oggi", viste:["home"], d:"La pagina da cui partire. Ti fa due domande e ti porta dove serve, e ti mostra le notizie del giorno."},
   {id:"percorso", t:"Percorso", viste:["percorso","esei"], d:"Le otto tappe da fare, con le spunte, e tutto sul corso ESEI che serve per lavorare al nido."},
   {id:"lavoro", t:"Trova lavoro", viste:["annunci","concorsi","private","cerca"], d:"Tutti i posti dove puoi candidarti: annunci (educativi e di segreteria o ufficio), concorsi e scuole private vicino casa."},
-  {id:"candidati", t:"Candidati", viste:["lettere","candidature"], d:"Le lettere già scritte da copiare e l'elenco di quello che hai mandato, con cosa fare dopo."},
+  {id:"candidati", t:"Candidati", viste:["lettere","curriculum","candidature"], d:"Le lettere già scritte da copiare, il curriculum da scaricare e l'elenco di quello che hai mandato, con cosa fare dopo."},
   {id:"info", t:"Guida e dati", viste:["aiuto","dove","canali","profilo"], d:"Questa guida, i siti dove cercare, i canali del Comune e della scuola, e i tuoi dati."}
 ];
 const VISTE = {
@@ -2982,6 +3025,7 @@ const VISTE = {
   private:{s:"Scuole", t:"Scuole private vicino casa", d:"Scuole a cui puoi scrivere anche se non hanno annunci aperti, con la mail della segreteria già trovata."},
   cerca:{s:"Cerca", t:"Cerca", d:"Cerca in tutta l'app: annunci, segreterie, concorsi, scuole, siti e pagine."},
   lettere:{s:"Lettere pronte", t:"Lettere pronte", d:"Scegli a chi scrivi, metti il nome della struttura e copia il testo. Firma e contatti si mettono da soli."},
+  curriculum:{s:"Curriculum", t:"Il tuo curriculum", d:"Il CV in PDF in due versioni, da educatrice e per la segreteria, da scaricare e allegare."},
   candidature:{s:"Le mie candidature", t:"Le mie candidature", d:"Tutto quello che hai mandato, a che punto è e cosa fare dopo."},
   aiuto:{s:"Guida", t:"Guida all'app", d:"Come trovare le cose in fretta e cosa vuol dire ogni etichetta colorata."},
   dove:{s:"Dove cercare", t:"Dove cercare", d:"I siti dove escono gli annunci, già impostati su Roma, e i consigli per il tuo profilo LinkedIn."},
@@ -3023,6 +3067,7 @@ function vai(v, indietro){
   tinta(); scegliScheda();
   if(v==="home"){ wizStep="iniziale"; renderWizard(); }
   if(v==="cerca") disegnaCerca();
+  if(v==="curriculum") renderCv();
   if(v==="percorso") requestAnimationFrame(riempiRail);
   window.scrollTo({top:indietro ? (indietro.y||0) : 0, behavior:cambia?"instant":"smooth"});
 }
@@ -4040,6 +4085,201 @@ $("#l-copia").addEventListener("click", async ()=>{
   catch(e){ t.select(); toast("Seleziona e copia a mano"); }
 });
 
+/* ===== CURRICULUM =====
+   Il sito e' pubblico: qui stanno solo esperienze e titoli. Contatti (S.io) e date dei lavori
+   d'ufficio (S.cv.date) restano sul dispositivo. Si scrivono a mano o arrivano con un link
+   personale: ?vai=curriculum#cv=... (la parte dopo # non viene mai spedita al server). */
+const CV_LAVORI = [
+  {id:"supplenze", tipo:"edu", r:"Docente di scuola dell'infanzia, supplenze", a:"Istituti Comprensivi statali, Municipio V, Roma", q:"aprile 2026 - giugno 2026", c:"31 giornate con incarichi tramite messa a disposizione: conduzione della sezione 3-6 anni, attività educativo-didattiche, routine della giornata, rapporto quotidiano con le famiglie e lavoro con il team docente."},
+  {id:"tirocinio", tipo:"edu", r:"Tirocinio curriculare nella scuola dell'infanzia, 300 ore", a:"Scuola Santa Paola Elisabetta Cerioli, Roma", q:"settembre 2025 - ottobre 2025", c:"Affiancamento alle insegnanti nella gestione della sezione 3-6 anni, supporto alle attività e al gioco, accoglienza, preparazione dei materiali e osservazione educativa."},
+  {id:"mensa", tipo:"edu", r:"Addetta alla mensa scolastica", a:"Randstad Italia ed Eutourist New, Roma", q:"aprile 2022 - giugno 2024", c:"Servizio a chiamata in nidi, scuole dell'infanzia ed elementari: preparazione e distribuzione dei pasti, cura degli spazi, igiene."},
+  {id:"jakala", tipo:"seg", r:"Segreteria part time", a:"JAKALA, Roma", c:"Front office e accoglienza, telefonate, posta cartacea ed elettronica, archivio delle pratiche amministrative, inserimento di dati contabili nel gestionale, supporto ai manager."},
+  {id:"cerved", tipo:"seg", r:"Segreteria", a:"Cerved Credit Management, Roma", c:"Posta in entrata e in uscita, invio di PEC e documentazione a collaboratori interni ed esterni."},
+  {id:"cdpi", tipo:"seg", r:"Segretaria amministrativa", a:"Cassa Depositi e Prestiti Investimenti SGR, Roma", c:"Agende e appuntamenti, protocollo in entrata e in uscita, archivio, PEC e documentazione contrattuale, organizzazione dei viaggi di lavoro."},
+  {id:"dea", tipo:"seg", r:"Assistente di direzione, area legale", a:"DeA Capital Real Estate SGR, Roma", c:"Agende del team e del direttore, organizzazione di riunioni, comitati e assemblee dei fondi, archivio, comunicazioni in entrata e in uscita, videoconferenze, viaggi di lavoro."},
+  {id:"domo", tipo:"seg", r:"Segretaria di direzione", a:"Domo Progetti, impresa edile, Roma", c:"Fatturazione attiva e passiva, inserimento dati nel gestionale, archivio, agende degli architetti, viaggi di lavoro."},
+  {id:"ferrital", tipo:"seg", r:"Segretaria commerciale", a:"Gruppo Ferrital, Roma", c:"Segreteria generale, contatti con consorziati e fornitori, inserimento dati, fatturazione attiva e passiva."},
+  {id:"blu", tipo:"seg", r:"Segretaria e receptionist", a:"Blu Dental, Roma", c:"Accoglienza, appuntamenti, inserimento dati, archivio, contabilità di base."},
+  {id:"vitaldent", tipo:"seg", r:"Segretaria e receptionist", a:"Vitaldent, Roma", c:"Accoglienza, appuntamenti, inserimento dati, archivio, contabilità di base."}
+];
+const CV_LAUREA = {r:"Laurea in Scienze dell'Educazione e della Formazione (L-19), 107/110", a:"Università Telematica Pegaso", q:"28 gennaio 2026", c:"Tesi sulla valutazione delle competenze degli studenti con bisogni speciali nella scuola italiana."};
+const CV_DIPLOMA = {r:"Diploma di ragioniere per l'amministrazione e il controllo delle piccole e medie aziende, 81/100", a:"Istituto Tecnico Commerciale di via Rocca di Papa, Roma"};
+const CV_ATT = {
+  digcomp:"Certificazione digitale DigComp 2.2 User, Intertek Italia, ottobre 2024, valida fino a ottobre 2028",
+  eipass:"Certificazione informatica EIPASS 7 Moduli User (Word, Excel, PowerPoint, rete e sicurezza), 2024",
+  haccp:"HACCP di secondo livello, marzo 2022",
+  paghe:"Operatrice di paghe e contributi, Orienta, 2019",
+  back:"Addetta al back office informatizzato, Forma.Temp, 2018",
+  datt:"Dattilografia, corso di 200 ore con esame finale, maggio 2026",
+  rece:"Receptionist per cliniche odontoiatriche, Vitaldent, 2011"
+};
+const CV_TIPI = {
+  edu:{nome:"Educatrice", titolo:"Educatrice, laurea in Scienze dell'Educazione e della Formazione (L-19)", file:"Educatrice",
+    profilo:"Sono laureata in Scienze dell'Educazione e della Formazione (L-19) con 107/110. Nel 2026 ho svolto 31 giornate di supplenza come docente nelle scuole dell'infanzia statali del Municipio V di Roma, dopo un tirocinio di 300 ore in una scuola dell'infanzia paritaria. Conosco i tempi e le routine della giornata a scuola, dall'accoglienza alla mensa al ricongiungimento, e il lavoro con il team e con le famiglie. Porto con me anche l'organizzazione maturata in dieci anni di segreteria.",
+    disp:PROFILO.disponibilita, prima:"edu", tit:["Esperienza educativa e nella scuola","Esperienza in segreteria"], studi:[CV_LAUREA,CV_DIPLOMA], att:["haccp","digcomp","eipass"],
+    comp:["Conduzione della sezione 3-6 anni e gestione delle routine","Attività educativo-didattiche, preparazione di materiali e spazi","Osservazione educativa, relazione con i bambini e con le famiglie","Lavoro in team con insegnanti e personale scolastico","Organizzazione, documenti, Word, Excel, PowerPoint e posta elettronica"]},
+  seg:{nome:"Segreteria", titolo:"Segreteria e supporto amministrativo", file:"Segreteria",
+    profilo:"Ho dieci anni di esperienza in segreteria e supporto amministrativo, quattro dei quali come assistente di direzione dell'area legale in una società di gestione del risparmio. Mi sono occupata di agende, riunioni di comitati e assemblee, protocollo e archivio, PEC, front office, fatturazione attiva e passiva e inserimento di dati contabili. Sono diplomata ragioniere, ho un attestato in paghe e contributi e certificazioni informatiche, e nel 2026 mi sono laureata in Scienze dell'Educazione e della Formazione.",
+    disp:"Part time e tempo pieno. Preavviso di cinque giorni.", prima:"seg", tit:["Esperienza in segreteria e amministrazione","Esperienza nella scuola"], studi:[CV_DIPLOMA,CV_LAUREA], att:["paghe","back","digcomp","eipass","datt","rece"],
+    comp:["Agende, appuntamenti, riunioni e viaggi di lavoro","Protocollo, archivio cartaceo e digitale, posta e PEC","Front office, accoglienza e telefono","Fatturazione attiva e passiva, inserimento di dati contabili","Word, Excel, PowerPoint e posta elettronica"]}
+};
+let cvTipo = "edu";
+/* dati del curriculum salvati sul dispositivo, sempre con la struttura giusta */
+function cvDati(){
+  if(!S.cv || typeof S.cv!=="object") S.cv = {};
+  ["date","testi"].forEach(k=>{ if(!S.cv[k] || typeof S.cv[k]!=="object") S.cv[k] = {}; });
+  if(!Array.isArray(S.cv.mie)) S.cv.mie = [];
+  return S.cv;
+}
+const cvTesto = k => { const v = cvDati().testi[cvTipo+"."+k]; return typeof v==="string" ? v : CV_TIPI[cvTipo][k]; };
+const cvQuando = l => { const v = cvDati().date[l.id]; return typeof v==="string" ? v.trim() : (l.q||""); };
+const cvAnno = q => /corso|oggi/i.test(q) ? 9999 : Math.max(0, ...(String(q).match(/(19|20)\d\d/g)||[]).map(Number));
+/* i lavori di un tipo, dal piu' recente: quelli aggiunti a mano entrano al posto giusto in base all'anno */
+function cvLavori(tipo){
+  const l = CV_LAVORI.filter(x=>x.tipo===tipo).map(x=>({r:x.r, a:x.a, c:x.c, q:cvQuando(x)}));
+  cvDati().mie.filter(m=>m.tipo===tipo).forEach(m=>{
+    const y = cvAnno(m.q) || 9999, i = l.findIndex(x=>cvAnno(x.q) && cvAnno(x.q) < y);
+    l.splice(i<0 ? l.length : i, 0, m);
+  });
+  return l;
+}
+/* il curriculum come elenco di pezzi: lo usano sia l'anteprima sia il PDF */
+function cvPezzi(){
+  const T = CV_TIPI[cvTipo], c = contatti(), out = [], altra = T.prima==="edu" ? "seg" : "edu";
+  const h = s => out.push({t:"h", s}), p = s => out.push({t:"p", s}), li = s => out.push({t:"li", s});
+  const voce = (x, breve) => out.push({t:"voce", r:x.r, a:[x.a, x.q].filter(Boolean).join(" | "), c:breve ? "" : (x.c||"")});
+  out.push({t:"nome", s:c.n}, {t:"titolo", s:T.titolo}, {t:"cont", s:[c.z, c.t, c.m].join(" | ")}, {t:"cont", s:"Patente "+PROFILO.patente});
+  if(cvTesto("profilo").trim()){ h("Profilo"); p(cvTesto("profilo").trim()); }
+  h(T.tit[0]); cvLavori(T.prima).forEach(x=>voce(x));
+  if(cvTipo==="edu"){ h("Istruzione"); T.studi.forEach(x=>voce(x)); }
+  h(T.tit[1]); cvLavori(altra).forEach(x=>voce(x, cvTipo==="edu"));
+  if(cvTipo==="seg"){ h("Istruzione"); T.studi.forEach(x=>voce(x)); }
+  h("Attestati e certificazioni"); T.att.forEach(k=>li(CV_ATT[k]));
+  h("Competenze"); T.comp.forEach(li);
+  h("Lingue"); p(PROFILO.lingue+".");
+  if(cvTesto("disp").trim()){ h("Disponibilità"); p(cvTesto("disp").trim()); }
+  out.push({t:"gdpr", s:"Autorizzo il trattamento dei dati personali contenuti nel presente CV ai sensi del Regolamento UE 2016/679 (GDPR)."});
+  return out;
+}
+function cvAnteprima(){
+  $("#cv-foglio").innerHTML = cvPezzi().map(x=>
+    x.t==="nome" ? '<h3>'+esc(x.s)+'</h3>' : x.t==="titolo" ? '<p><b>'+esc(x.s)+'</b></p>' : x.t==="h" ? '<h4>'+esc(x.s)+'</h4>'
+    : x.t==="cont" ? '<p class="g" style="margin:0">'+esc(x.s)+'</p>'
+    : x.t==="voce" ? '<p><b>'+esc(x.r)+'</b><br><span class="g">'+esc(x.a)+'</span>'+(x.c ? '<br>'+esc(x.c) : '')+'</p>'
+    : x.t==="li" ? '<p style="margin-bottom:3px">- '+esc(x.s)+'</p>'
+    : x.t==="gdpr" ? '<p class="g" style="margin-top:18px;font-size:12px">'+esc(x.s)+'</p>' : '<p>'+esc(x.s)+'</p>').join("");
+  const io = ["nome","tel","mail","zona"].filter(k=>!(S.io[k]||"").trim()).length;
+  const date = CV_LAVORI.filter(l=>!cvQuando(l)).length;
+  const m = $("#cv-manca"); m.hidden = !io && !date;
+  m.innerHTML = '<h3>Prima di mandarlo</h3>'
+    + (io ? '<p>Mancano i tuoi contatti. <button class="b b-mini" data-vai="profilo">Scrivili in I miei dati</button></p>' : '')
+    + (date ? '<p>'+(date===1 ? 'Manca la data di un lavoro.' : 'Mancano le date di '+date+' lavori.')+' Scrivile in "Le date dei lavori", qui sotto: chi legge un CV le cerca.</p>' : '');
+}
+function renderCv(){
+  $("#cv-tipi").innerHTML = Object.keys(CV_TIPI).map(k=>'<button class="chip" data-cv="'+k+'" aria-pressed="'+(k===cvTipo)+'">'+esc(CV_TIPI[k].nome)+'</button>').join("");
+  $("#cv-profilo").value = cvTesto("profilo");
+  $("#cv-disp").value = cvTesto("disp");
+  $("#cv-date").innerHTML = CV_LAVORI.map(l=>'<div class="cv-riga"><label for="cv-d-'+l.id+'">'+esc(l.r+", "+l.a)+'</label><input id="cv-d-'+l.id+'" data-cvd="'+l.id+'" placeholder="Es. marzo 2020 - settembre 2020" value="'+esc(cvQuando(l))+'"></div>').join("");
+  $("#cv-mie").innerHTML = cvDati().mie.map((m,i)=>'<div class="cv-mia"><span>'+esc([m.r, m.a, m.q].filter(Boolean).join(", "))+'</span><button class="b b-mini b-no" data-cvx="'+i+'">Togli</button></div>').join("");
+  cvAnteprima();
+}
+[["cv-profilo","profilo"],["cv-disp","disp"]].forEach(([id,k])=>$("#"+id).addEventListener("input", ev=>{ cvDati().testi[cvTipo+"."+k] = ev.target.value; salva(); cvAnteprima(); }));
+$("#cv-date").addEventListener("input", ev=>{ const k = ev.target.dataset.cvd; if(k){ cvDati().date[k] = ev.target.value; salva(); cvAnteprima(); } });
+$("#cv-tipi").addEventListener("click", ev=>{ const b = ev.target.closest("[data-cv]"); if(b){ cvTipo = b.dataset.cv; renderCv(); } });
+$("#cv-mie").addEventListener("click", ev=>{ const b = ev.target.closest("[data-cvx]"); if(b){ cvDati().mie.splice(+b.dataset.cvx, 1); salva(); renderCv(); } });
+$("#cv-ripristina").addEventListener("click", ()=>{
+  const t = cvDati().testi, prima = Object.assign({}, t);
+  delete t[cvTipo+".profilo"]; delete t[cvTipo+".disp"]; salva(); renderCv();
+  toast("Rimesso il testo di partenza", ()=>{ cvDati().testi = prima; salva(); renderCv(); });
+});
+$("#cv-aggiungi").addEventListener("click", ()=>{
+  const v = k => $("#cv-n-"+k).value.trim();
+  if(!v("ruolo") || !v("dove")){ toast("Scrivi almeno il ruolo e dove"); return; }
+  cvDati().mie.push({tipo:$("#cv-n-tipo").value, r:v("ruolo"), a:v("dove"), q:v("quando"), c:v("cosa")});
+  ["ruolo","dove","quando","cosa"].forEach(k=>{ $("#cv-n-"+k).value = ""; });
+  salva(); renderCv(); toast("Aggiunta al curriculum");
+});
+
+/* Il PDF si scrive qui, senza librerie: testo vero (si seleziona e si cerca), foglio A4, carattere Helvetica.
+   Le due tabelle sono le larghezze dei caratteri da 32 a 126, normale e grassetto. */
+const LARGH = [[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+  [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
+function cvPdf(){
+  const segni = {"\u2018":"'","\u2019":"'","\u201C":'"',"\u201D":'"',"\u2013":"-","\u2014":"-","\u2026":"...","\u2022":"-","\u20AC":"euro","\u00A0":" "};
+  const pulisci = s => String(s).normalize("NFC").replace(/\s+/g," ").replace(/[^\x20-\x7E\u00A1-\u00FF]/g, c=>segni[c]||"");
+  const largo = (s,g,dim) => [...s].reduce((n,c)=>n+(LARGH[g][c.normalize("NFD").charCodeAt(0)-32]||556),0)*dim/1000;
+  const SX = 54, DX = 541, SOTTO = 54, pagine = [[]];
+  let y = 788;
+  const spazio = n => { if(y-n < SOTTO){ pagine.push([]); y = 788; } };
+  const righe = (s,g,dim,rientro) => {
+    const out = []; let r = "";
+    pulisci(s).split(" ").forEach(w=>{
+      while(largo(w,g,dim) > DX-SX-rientro){ let n = w.length; while(largo(w.slice(0,n),g,dim) > DX-SX-rientro) n--; if(r){ out.push(r); r = ""; } out.push(w.slice(0,n)); w = w.slice(n); }
+      if(r && largo(r+" "+w,g,dim) > DX-SX-rientro){ out.push(r); r = w; } else r = r ? r+" "+w : w;
+    });
+    return r ? out.concat(r) : out;
+  };
+  const testo = (s,g,dim,col,rientro=0,punto="") => righe(s,g,dim,rientro).forEach((r,i)=>{
+    spazio(dim*1.36); y -= dim*1.36;
+    const t = (x,z) => pagine[pagine.length-1].push("BT /F"+(g+1)+" "+dim+" Tf "+col+" rg "+x+" "+y.toFixed(1)+" Td ("+z.replace(/[\\()]/g,"\\$&")+") Tj ET");
+    if(punto && !i) t(SX,punto);
+    t(SX+rientro, r);
+  });
+  const NERO = "0.12 0.11 0.12", GRIGIO = "0.35 0.35 0.37", ROSSO = "0.75 0.14 0.18";
+  cvPezzi().forEach(x=>{
+    if(x.t==="nome"){ testo(x.s,1,22,NERO); y -= 2; }
+    else if(x.t==="titolo"){ testo(x.s,1,11.5,NERO); y -= 3; }
+    else if(x.t==="cont") testo(x.s,0,10,GRIGIO);
+    else if(x.t==="h"){
+      spazio(74); y -= 13; testo(x.s,1,11.5,ROSSO); y -= 5;
+      pagine[pagine.length-1].push("0.82 0.81 0.8 RG 0.7 w "+SX+" "+y.toFixed(1)+" m "+DX+" "+y.toFixed(1)+" l S"); y -= 3;
+    }
+    else if(x.t==="voce"){
+      /* una voce non si spezza tra due pagine */
+      spazio(13.6*(righe(x.r,1,10,0).length+righe(x.a,0,10,0).length+righe(x.c,0,10,0).length));
+      testo(x.r,1,10,NERO); testo(x.a,0,10,GRIGIO); if(x.c) testo(x.c,0,10,NERO); y -= 5;
+    }
+    else if(x.t==="li") testo(x.s,0,10,NERO,10,"-");
+    else if(x.t==="gdpr"){ y -= 12; testo(x.s,0,8.5,GRIGIO); }
+    else testo(x.s,0,10,NERO);
+  });
+  const ogg = ["<</Type/Catalog/Pages 2 0 R/Lang(it-IT)>>", "<</Type/Pages/Count "+pagine.length+"/Kids["+pagine.map((_,i)=>(6+i*2)+" 0 R").join(" ")+"]>>",
+    ...["Helvetica","Helvetica-Bold"].map(f=>"<</Type/Font/Subtype/Type1/BaseFont/"+f+"/Encoding/WinAnsiEncoding>>"),
+    "<</Title("+pulisci("Curriculum "+contatti().n).replace(/[\\()]/g,"\\$&")+")>>"];
+  pagine.forEach((p,i)=>{
+    const c = p.join("\n");
+    ogg.push("<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents "+(7+i*2)+" 0 R>>", "<</Length "+c.length+">>stream\n"+c+"\nendstream");
+  });
+  let f = "%PDF-1.4\n"; const pos = [];
+  ogg.forEach((o,i)=>{ pos.push(f.length); f += (i+1)+" 0 obj\n"+o+"\nendobj\n"; });
+  const xref = f.length;
+  f += "xref\n0 "+(ogg.length+1)+"\n0000000000 65535 f \n"+pos.map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")
+    + "trailer<</Size "+(ogg.length+1)+"/Root 1 0 R/Info 5 0 R>>\nstartxref\n"+xref+"\n%%EOF";
+  return new Blob([Uint8Array.from(f, c=>c.charCodeAt(0))], {type:"application/pdf"});
+}
+$("#cv-pdf").addEventListener("click", ()=>{
+  if(!["nome","tel","mail","zona"].every(k=>(S.io[k]||"").trim())){ toast("Prima scrivi i tuoi contatti in I miei dati"); $("#cv-manca").scrollIntoView({block:"center"}); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(cvPdf());
+  a.download = "CV_"+S.io.nome.trim().normalize("NFD").replace(/[^A-Za-z ]/g,"").replace(/ +/g,"_")+"_"+CV_TIPI[cvTipo].file+".pdf";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 60000);
+  toast("PDF scaricato, rileggilo prima di mandarlo");
+});
+
+/* link personale: riempie solo quello che e' ancora vuoto, poi toglie i dati dall'indirizzo */
+function leggiLinkCv(){
+  const m = /^#cv=([\w-]+)$/.exec(location.hash); if(!m) return;
+  history.replaceState(history.state, "", location.pathname+location.search);
+  try{
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")), c=>c.charCodeAt(0))));
+    const cv = cvDati();
+    ["nome","tel","mail","zona"].forEach(k=>{ if(!(S.io[k]||"").trim() && d.io && typeof d.io[k]==="string") S.io[k] = d.io[k]; });
+    CV_LAVORI.forEach(l=>{ if(!cvQuando(l) && d.date && typeof d.date[l.id]==="string") cv.date[l.id] = d.date[l.id]; });
+    if(!cv.mie.length && Array.isArray(d.mie)) cv.mie = d.mie.filter(x=>x && typeof x==="object");
+    salva(); renderIo(); renderCv(); generaLettera(); toast("Dati caricati su questo dispositivo");
+  }catch(e){ toast("Il link non è completo: riaprilo intero"); }
+}
+window.addEventListener("hashchange", leggiLinkCv);
+
 /* ===== I TUOI DATI ===== */
 document.addEventListener("click", ev=>{
   const b = ev.target.closest("[data-vai]");
@@ -4157,6 +4397,7 @@ $("#file-import").addEventListener("change",ev=>{
     S.aperte = Array.isArray(d.aperte)? d.aperte : ["t1"];
     S.chiusi = Array.isArray(d.chiusi)? d.chiusi : [];
     S.io = (d.io && typeof d.io==="object")? d.io : {nome:"",tel:"",mail:"",zona:""};
+    S.cv = d.cv;
     salva(); tuttoIlRender(); riempiCampiIo(); generaLettera(); toast("Dati importati");
   }catch(e){ toast("Il file non è leggibile"); } };
   r.readAsText(f); ev.target.value="";
@@ -4723,7 +4964,7 @@ async function caricaDati(){
 }
 
 /* ===== AVVIO ===== */
-function tuttoIlRender(){ renderCanali(); mostraStatoDati(); renderPercorso(); renderWizard(); renderNotizie(); renderGuida(); renderFiltri(); renderAnnunci(); renderConcorsi(); renderScuole(); renderPorte(); renderDove(); renderCand(); renderIo(); statoStorage(); statoInstalla(); statoBarra(); applicaChiusi(); }
+function tuttoIlRender(){ renderCanali(); mostraStatoDati(); renderPercorso(); renderWizard(); renderNotizie(); renderGuida(); renderFiltri(); renderAnnunci(); renderConcorsi(); renderScuole(); renderPorte(); renderDove(); renderCand(); renderIo(); renderCv(); statoStorage(); statoInstalla(); statoBarra(); applicaChiusi(); }
 carica();
 semplificaSezioni();
 comprimiAvvisi();
@@ -4732,6 +4973,7 @@ creaBarre();
 renderPorte();
 ristruttura();
 generaLettera();
+leggiLinkCv();
 caricaDati();
 window.addEventListener("resize", ()=>{ clearTimeout(window._rz); window._rz=setTimeout(riempiRail, 180); });
 </script>
